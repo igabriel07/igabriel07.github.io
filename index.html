@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gavriil Ilikidis — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident developer's business card — direct, tidy, scannable on a phone at a career fair.
+   IDEA: a terminal/ID badge: name band in oxford blue, action buttons like keys.
+   PICTURE: the hero band with monogram and the three big action buttons is the working thing.
+   COLOUR and TYPE: oxford blue #0b1f4b band, white panels, magenta #e0115f accent; Red Hat Display + Red Hat Text.
+   LAYOUT: one column on phones, two columns for content above 900px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0e1a3a);--ink:light-dark(#0b1f4b,#e8edf9);
+--mute:light-dark(#4a5a7d,#a7b4d3);--line:light-dark(#dde3f0,#1d2c55);--band:#0b1f4b;--acc:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
+a{color:inherit}
+.hero{background:var(--band);color:#fff;padding:clamp(32px,6vw,72px) max(5vw,16px) clamp(36px,5vw,60px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;
+background:radial-gradient(circle at 35% 35%,rgba(224,17,95,.55),rgba(224,17,95,0) 70%);pointer-events:none}
+.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
+.id{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:55% 30%;background:#fff;border:4px solid #fff;box-shadow:0 0 0 4px var(--acc),0 12px 30px rgba(0,0,0,.35);flex:none}
+@media(max-width:600px){.photo{width:96px;height:96px}}
+.mono{width:76px;height:76px;border-radius:20px;background:var(--acc);display:grid;place-items:center;
+font:800 30px "Red Hat Display",sans-serif;letter-spacing:-.02em;box-shadow:0 10px 30px rgba(224,17,95,.35);flex:none}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+.role{font-size:18px;color:#c9d4f2;margin-top:6px}
+.loc{font-size:15px;color:#9fb0dc;margin-top:2px}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:32px}
+.btn{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 18px;border-radius:14px;text-decoration:none;
+font:600 17px "Red Hat Text",sans-serif;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;transition:transform .15s,background .15s}
+.btn:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.primary{background:var(--acc);border-color:var(--acc)}
+.btn.primary:hover{background:#f0246f}
+.btn svg{width:22px;height:22px;flex:none}
+.btn small{display:block;font-weight:400;font-size:13px;opacity:.8}
+.mail{margin-top:16px;font-size:15px;color:#c9d4f2}
+.mail a{color:#fff}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px)}
+.card+.card{margin-top:20px}
+h2{font-size:22px;margin-bottom:16px}
+.summary{font-size:17px;max-width:68ch;margin:0}
+.job{padding:14px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job h3{font-size:17px}
+.meta{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.meta span:last-child{white-space:nowrap}
+.job p{margin:6px 0 0;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:5px 11px;border-radius:999px;background:light-dark(#eef1f8,#162451);font-size:14px;font-weight:500}
+.skill{margin-bottom:14px}.skill b{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.proj a{color:var(--acc);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.proj a:hover{text-decoration:underline}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="id">
+      <img class="photo" src="photo.jpg" alt="Gavriil Ilikidis" width="112" height="112">
+      <div>
+        <h1>Gavriil Ilikidis</h1>
+        <div class="role">Software Engineer · Backend &amp; Data</div>
+        <div class="loc">Thessaloniki, Greece</div>
+      </div>
+    </div>
+    <nav class="actions" aria-label="Links">
+      <a class="btn primary" id="cvbtn" href="Gavriil_Ilikidis_CV.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <span>Download CV<small>PDF, 1 page</small></span></a>
+      <a class="btn" href="https://www.linkedin.com/in/gavriil-ilikidis/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span>LinkedIn<small>gavriil-ilikidis</small></span></a>
+      <a class="btn" href="https://github.com/igabriel07" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
+        <span>GitHub<small>igabriel07</small></span></a>
+    </nav>
+    <p class="mail">Email: <a href="mailto:gabrielilikidis@gmail.com">gabrielilikidis@gmail.com</a><br>Phone: <a href="tel:+306982327835" style="white-space:nowrap">+30 698 232 7835</a></p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+    <div>
+      <section class="card">
+        <h2>Profile</h2>
+        <p class="summary">Software Engineer with hands-on backend experience in Java/Spring Boot, Python, SQL and REST APIs. Strong background in databases, data processing and computer vision, including a YOLOv8 pipeline delivered for a client. Experienced across the full cycle, from requirements to Docker deployment, in cross-functional, international teams.</p>
+      </section>
+      <section class="card">
+        <h2>Experience</h2>
+        <div class="job"><h3>Data Steward — Veeva Systems</h3>
+          <div class="meta"><span>Thessaloniki</span><span>Nov 2025 – Jul 2026</span></div>
+          <p>Cleansed and enriched large-scale CRM datasets under strict data governance standards.</p></div>
+        <div class="job"><h3>Software Engineer (Freelance) — Toposol</h3>
+          <div class="meta"><span>Computer Vision for PV fault detection</span><span>Sep 2025 – Mar 2026</span></div>
+          <p>End-to-end Python app detecting photovoltaic faults in thermal drone imagery with YOLOv8, auto-generated PDF reports, Dockerized.</p></div>
+        <div class="job"><h3>Software Engineering Intern — FoodTec Solutions</h3>
+          <div class="meta"><span>Thessaloniki</span><span>Apr 2023 – Oct 2023</span></div>
+          <p>Moved from QA to Java development; built features and automated tests for production applications.</p></div>
+      </section>
+      <section class="card">
+        <h2>Education</h2>
+        <div class="job"><h3>BSc Information Technology Engineering</h3>
+          <div class="meta"><span>International Hellenic University</span><span>Jul 2025</span></div></div>
+      </section>
+    </div>
+    <div>
+      <section class="card proj">
+        <h2>Projects</h2>
+        <div class="job"><h3>Library Management REST API</h3>
+          <div class="meta"><span>Java 17 · Spring Boot · PostgreSQL · Docker</span></div>
+          <p>Business rules for stock and loans, Swagger docs, 44 automated tests.</p>
+          <p><a href="https://github.com/igabriel07/library-api" target="_blank" rel="noopener">github.com/igabriel07/library-api</a></p></div>
+        <div class="job"><h3>Bibliometric Database (BSc thesis)</h3>
+          <div class="meta"><span>Python · Selenium · MySQL · PHP</span></div>
+          <p>Web scraping pipeline feeding MySQL, exposed through a REST API.</p>
+          <p><a href="https://github.com/igabriel07/Bibliometric-Database-for-Greek-Computer-Science-Departments" target="_blank" rel="noopener">View on GitHub</a></p></div>
+      </section>
+      <section class="card">
+        <h2>Skills</h2>
+        <div class="skill"><b>Languages</b><div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PHP</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
+        <div class="skill"><b>Backend &amp; data</b><div class="tags"><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">JDBC</span></div></div>
+        <div class="skill"><b>Testing</b><div class="tags"><span class="tag">JUnit</span><span class="tag">Mockito</span><span class="tag">QA</span></div></div>
+        <div class="skill"><b>Tools &amp; more</b><div class="tags"><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">YOLOv8</span><span class="tag">React</span><span class="tag">Linux</span></div></div>
+        <div class="skill"><b>Spoken</b><div class="tags"><span class="tag">Greek (native)</span><span class="tag">English (professional)</span></div></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>Gavriil Ilikidis · Thessaloniki</footer>
+</body>
+</html>
