@@ -3,143 +3,967 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gavriil Ilikidis — CV</title>
+<title>Gavriil Ilikidis · Software Engineer</title>
+<meta name="description" content="Gavriil Ilikidis — Software Engineer (Backend & Data) in Thessaloniki. Java, Spring Boot, Python, SQL, Docker.">
+<meta property="og:title" content="Gavriil Ilikidis · Software Engineer">
+<meta property="og:description" content="Backend & Data engineer — Java/Spring Boot, Python, SQL, Docker. Download my CV.">
+<meta property="og:image" content="https://igabriel07.github.io/photo.jpg">
+<meta property="og:url" content="https://igabriel07.github.io">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%232e8bff'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'>GI</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a confident developer's business card — direct, tidy, scannable on a phone at a career fair.
-   IDEA: a terminal/ID badge: name band in oxford blue, action buttons like keys.
-   PICTURE: the hero band with monogram and the three big action buttons is the working thing.
-   COLOUR and TYPE: oxford blue #0b1f4b band, white panels, magenta #e0115f accent; Red Hat Display + Red Hat Text.
-   LAYOUT: one column on phones, two columns for content above 900px. */
-:root{color-scheme:light dark;
---bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#ffffff,#0e1a3a);--ink:light-dark(#0b1f4b,#e8edf9);
---mute:light-dark(#4a5a7d,#a7b4d3);--line:light-dark(#dde3f0,#1d2c55);--band:#0b1f4b;--acc:#e0115f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  --bg:#08090d;--bg2:#0f1117;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
+  --ink:#f2f4f8;--mute:#9aa3b5;--dim:#6b7388;--acc:#2e8bff;--acc2:#22d3ee;--pink:#ff4fa3;--ok:#3ee08f;
+  --r:20px;--max:1560px;
+}
+:root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
-a{color:inherit}
-.hero{background:var(--band);color:#fff;padding:clamp(32px,6vw,72px) max(5vw,16px) clamp(36px,5vw,60px);position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;
-background:radial-gradient(circle at 35% 35%,rgba(224,17,95,.55),rgba(224,17,95,0) 70%);pointer-events:none}
-.wrap{max-width:1040px;margin:0 auto;position:relative;z-index:1}
-.id{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.photo{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:55% 30%;background:#fff;border:4px solid #fff;box-shadow:0 0 0 4px var(--acc),0 12px 30px rgba(0,0,0,.35);flex:none}
-@media(max-width:600px){.photo{width:96px;height:96px}}
-.mono{width:76px;height:76px;border-radius:20px;background:var(--acc);display:grid;place-items:center;
-font:800 30px "Red Hat Display",sans-serif;letter-spacing:-.02em;box-shadow:0 10px 30px rgba(224,17,95,.35);flex:none}
-h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
-.role{font-size:18px;color:#c9d4f2;margin-top:6px}
-.loc{font-size:15px;color:#9fb0dc;margin-top:2px}
-.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:32px}
-.btn{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 18px;border-radius:14px;text-decoration:none;
-font:600 17px "Red Hat Text",sans-serif;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;transition:transform .15s,background .15s}
-.btn:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
-.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.btn.primary{background:var(--acc);border-color:var(--acc)}
-.btn.primary:hover{background:#f0246f}
-.btn svg{width:22px;height:22px;flex:none}
-.btn small{display:block;font-weight:400;font-size:13px;opacity:.8}
-.mail{margin-top:16px;font-size:15px;color:#c9d4f2}
-.mail a{color:#fff}
-.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px)}
-.card+.card{margin-top:20px}
-h2{font-size:22px;margin-bottom:16px}
-.summary{font-size:17px;max-width:68ch;margin:0}
-.job{padding:14px 0;border-top:1px solid var(--line)}
-.job:first-of-type{border-top:0;padding-top:0}
-.job h3{font-size:17px}
-.meta{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;color:var(--mute);font-size:14px}
-.meta span:last-child{white-space:nowrap}
-.job p{margin:6px 0 0;font-size:15px}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:color-mix(in srgb,var(--pink) 45%,transparent);color:#fff}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;letter-spacing:-.02em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 max(4vw,18px)}
+
+/* background glow + grid */
+.bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bgfx::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 30%,transparent 75%);opacity:.6}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35}
+.orb.a{width:520px;height:520px;background:var(--acc);top:-220px;right:-120px;animation:float 14s ease-in-out infinite}
+.orb.c{width:380px;height:380px;background:var(--pink);bottom:-200px;right:10%;opacity:.14;animation:float 22s ease-in-out infinite}
+.orb.b{width:460px;height:460px;background:var(--acc2);top:120px;left:-220px;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(40px,30px) scale(1.08)}}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+nav.top .navrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;height:64px;padding:0 clamp(14px,2vw,28px)}
+.navend{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.navend .btn{margin-right:clamp(8px,5vw,110px)}
+.logo{font:800 18px Sora,sans-serif;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--acc),#22d3ee);display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff}
+.menu{display:flex;gap:4px;justify-content:center}
+.menu a{padding:8px 12px;border-radius:10px;color:var(--mute);font-size:15px;font-weight:500}
+.menu a:hover{color:var(--ink);background:var(--card)}
+.navend .btn,.lang{flex:none;white-space:nowrap}
+.lname{white-space:nowrap;font-size:17px}
+@media(max-width:1179px){.lname{display:none}}
+.burger{display:none;flex:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;place-items:center}
+.burger svg{width:22px;height:22px}
+.burger:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.burger .x{display:none}.burger[aria-expanded=true] .x{display:block}.burger[aria-expanded=true] .m{display:none}
+@media(max-width:1179px){
+  nav.top .navrow{grid-template-columns:auto minmax(0,1fr)}
+  .navend .btn{margin-right:clamp(4px,3vw,40px)}
+  .burger{display:grid}
+  .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:2px;padding:10px clamp(14px,2vw,28px) 16px;
+    background:color-mix(in srgb,var(--bg2) 96%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line2);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  .menu.open{display:flex}
+  .menu a{padding:13px 14px;font-size:17px;border-radius:12px}
+}
+@media(max-width:420px){
+  .navend{gap:6px}.navend .btn{margin-right:2px;padding:0 14px}
+  .lang button{min-width:36px}
+}
+
+
+.lang{display:flex;padding:3px;border-radius:12px;border:1px solid var(--line2);background:var(--card)}
+.lang button{min-width:40px;height:38px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 13px Inter,sans-serif;cursor:pointer;letter-spacing:.02em}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;border-radius:12px;
+  font:600 15px Inter,sans-serif;border:1px solid var(--line2);background:var(--card);color:var(--ink);transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.btn:focus-visible,.menu a:focus-visible,.icon:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.btn.primary{background:linear-gradient(135deg,var(--acc),#22b8ee);border-color:transparent;color:#fff;box-shadow:0 8px 28px -8px rgba(46,139,255,.7)}
+.btn.primary:hover{box-shadow:0 12px 36px -8px rgba(46,139,255,.85)}
+.btn svg,.icon svg{width:19px;height:19px;flex:none}
+.icon{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line2);background:var(--card);transition:transform .2s,border-color .2s}
+.icon:hover{transform:translateY(-2px);border-color:var(--acc)}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,64px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--card);font-size:14px;color:var(--mute)}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1;margin:20px 0 14px;font-weight:800}
+.grad{background:linear-gradient(100deg,var(--ink) 15%,var(--acc) 50%,#22d3ee 78%,var(--pink) 115%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin:0}
+.lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;color:var(--mute);font-size:15px}
+.contact a,.contact span{display:inline-flex;align-items:center;gap:8px}
+.contact a:hover{color:var(--ink)}
+.contact svg{width:16px;height:16px;opacity:.7}
+.portrait{position:relative;justify-self:center;width:min(100%,180px);aspect-ratio:1}
+.portrait::before{content:"";position:absolute;inset:-3px;border-radius:32px;background:conic-gradient(from 140deg,var(--acc),var(--acc2),#22d3ee,var(--acc));animation:spin 10s linear infinite;filter:blur(.5px)}
+.portrait::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.35),transparent 65%);z-index:-1}
+@keyframes spin{to{filter:hue-rotate(360deg) blur(.5px)}}
+.portrait img{position:relative;width:100%;height:100%;object-fit:cover;object-position:55% 28%;border-radius:30px;display:block;background:#fff}
+.chip-float{position:absolute;bottom:18px;left:-18px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--bg2) 85%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line2);font:500 13px "JetBrains Mono",monospace;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.chip-float span{color:var(--acc)}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .portrait{order:-1;width:min(34vw,120px)}
+  .chip-float{left:50%;transform:translateX(-50%);bottom:-18px;white-space:nowrap}
+}
+
+/* sections */
+section.s{padding:clamp(40px,6vw,80px) 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.head h2{font-size:clamp(28px,4vw,40px);line-height:1.1}
+.head p{margin:0;color:var(--mute)}
+.k{font:500 13px "JetBrains Mono",monospace;color:var(--pink);display:block;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,28px);transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--line2)}
+
+/* timeline */
+.tl{position:relative;display:grid;gap:16px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--acc),var(--acc2),var(--pink),transparent)}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-28px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.job .top{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+.job h3{font-size:19px}
+.when{font:500 13px "JetBrains Mono",monospace;color:var(--dim);white-space:nowrap}
+.org{color:var(--acc);font-weight:600;font-size:15px;margin-top:2px}
+.job ul{margin:12px 0 0;padding-left:18px;color:var(--mute)}
+.job li{margin:4px 0}
+.job li::marker{color:var(--acc)}
+
+/* projects */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.proj{display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.proj:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}
+.proj .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.proj .ico svg{width:22px;height:22px}
+.proj h3{font-size:20px}
+.proj p{margin:0;color:var(--mute)}
+.proj .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)}
+.proj .go svg{width:16px;height:16px;transition:transform .2s}
+.proj:hover .go svg{transform:translate(3px,-3px)}
+.proj .when{position:absolute;top:24px;right:24px}
+
 .tags{display:flex;flex-wrap:wrap;gap:8px}
-.tag{padding:5px 11px;border-radius:999px;background:light-dark(#eef1f8,#162451);font-size:14px;font-weight:500}
-.skill{margin-bottom:14px}.skill b{display:block;font-size:14px;color:var(--mute);font-weight:600;margin-bottom:6px}
-.proj a{color:var(--acc);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
-.proj a:hover{text-decoration:underline}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+.tag{padding:5px 11px;border-radius:8px;border:1px solid var(--line2);font:500 13px "JetBrains Mono",monospace;color:var(--mute);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.skills h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skills h3::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--acc)}
+
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.edu h3{font-size:18px}
+.edu p{margin:8px 0 0;color:var(--mute)}
+
+/* footer cta */
+.final{text-align:center;padding:clamp(32px,5vw,56px) 20px;border-radius:28px;border:1px solid var(--line2);
+  background:radial-gradient(ellipse at top,color-mix(in srgb,var(--acc) 20%,transparent),transparent 70%),var(--card)}
+.final h2{font-size:clamp(28px,4.5vw,44px);margin-bottom:10px}
+.final p{color:var(--mute);margin:0 auto 24px;max-width:48ch}
+.final .cta{justify-content:center;margin-top:0}
+footer{padding:32px 0 110px;color:var(--dim);font-size:14px;text-align:center}
+@media(min-width:761px){footer{padding-bottom:40px}}
+
+
+.menu a.hot{color:var(--acc2)}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{border:1px solid var(--line2)}
+.badge.live{color:var(--ink);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.badge.live b{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ok) 0%,transparent)}}
+.badge:not(.live) b{display:none}
+.btn.hire{border-color:color-mix(in srgb,var(--acc2) 55%,transparent);color:var(--acc2)}
+
+/* freelance */
+.fl{position:relative;border-radius:28px;border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);
+  background:radial-gradient(ellipse 60% 80% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%),
+             radial-gradient(ellipse 50% 70% at 0% 100%,color-mix(in srgb,var(--acc2) 10%,transparent),transparent 70%),var(--bg2);
+  padding:clamp(24px,4vw,48px)}
+.fl .head{margin-bottom:22px}
+.fl .head p{max-width:60ch;font-size:17px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.who span{padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--ink);font-weight:600;font-size:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.svc .card{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.svc .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.svc .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:14px}
+.svc .ico svg{width:21px;height:21px}
+.svc h3{font-size:17px;margin-bottom:6px}
+.svc p{margin:0;color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:26px 0 0;padding:0;list-style:none;counter-reset:st}
+.steps li{display:flex;gap:12px;align-items:flex-start;color:var(--mute);font-size:15px}
+.steps li::before{counter-increment:st;content:counter(st);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--acc);color:var(--acc);font:600 14px Sora,sans-serif}
+.steps b{display:block;color:var(--ink)}
+
+
+.more{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;border-radius:16px;cursor:pointer;
+  border:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 8%,transparent);color:var(--ink);text-align:left;font:inherit;transition:background .2s,border-color .2s}
+.more:hover{background:color-mix(in srgb,var(--acc) 14%,transparent);border-style:solid}
+.more:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.more b{display:block;font:600 16px Sora,sans-serif}
+.more small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.chev{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;transition:transform .35s;animation:nudge 2.2s ease-in-out infinite}
+.chev svg{width:20px;height:20px}
+@keyframes nudge{0%,100%{translate:0 0}50%{translate:0 4px}}
+.more[aria-expanded=true] .chev{transform:rotate(180deg);animation:none}
+.collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.collapse.open{grid-template-rows:1fr}
+.collapse-in{overflow:hidden}
+.collapse.open .collapse-in{padding-top:18px}
+
+/* contact form */
+.contactgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.contactgrid{grid-template-columns:minmax(0,1fr)}}
+.side p{color:var(--mute);margin:0 0 18px}
+.side .line{display:flex;align-items:center;gap:10px;margin:10px 0;color:var(--ink);font-weight:500}
+.side .line svg{width:18px;height:18px;color:var(--acc)}
+form.card{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.f label i{font-style:normal;color:var(--dim);font-weight:400}
+.f input,.f select,.f textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--bg) 70%,transparent);
+  border:1px solid var(--line2);border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+.f textarea{min-height:130px;resize:vertical}
+.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa3b5' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:18px;padding-right:40px}
+.f select option{background:#0f1117}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{margin:0;flex:1;min-width:130px;position:relative}
+.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;border:1px solid var(--line2);cursor:pointer;font-weight:500;transition:all .2s}
+.seg input:checked+span{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--ink)}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.hp{position:absolute;left:-9999px}
+.formmsg{display:none;padding:14px 16px;border-radius:12px;font-size:15px}
+.formmsg.ok{display:block;background:color-mix(in srgb,var(--ok) 14%,transparent);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.formmsg.err{display:block;background:rgba(255,80,80,.12);border:1px solid rgba(255,80,80,.4)}
+form .btn.primary{width:100%;min-height:52px;font-size:16px}
+form .btn[disabled]{opacity:.6;pointer-events:none}
+.note{font-size:13px;color:var(--dim);margin:0;text-align:center}
+
+
+/* hobbies */
+.hob{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.hob .card{display:flex;flex-direction:column;gap:14px}
+.hob .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.hob .top{display:flex;align-items:center;gap:14px}
+.hob .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);flex:none}
+.hob .ico svg{width:23px;height:23px}
+.hob h3{font-size:20px}
+.hob .sub{font-size:14px;color:var(--mute)}
+.hl{font:500 12px "JetBrains Mono",monospace;color:var(--dim);margin-top:2px}
+.hl-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hl-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid var(--line)}
+.hl-list li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc2) 20%,transparent)}
+.hl-list b{display:block;font-weight:600;font-size:15px}
+.hl-list span{font-size:14px;color:var(--mute)}
+.hl-list a{color:var(--acc2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.hl-list a:hover{text-decoration:underline}
+
+
+/* wide screens: use the width, keep lines readable */
+.job ul,.svc p,.proj p{max-width:80ch}
+.fl .head p{max-width:72ch}
+@media(min-width:1300px){
+  .hero .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+  .lead{max-width:64ch}
+  .tl{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:0;padding-top:28px}
+  .tl::before{left:10px;right:10px;top:7px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--pink),transparent)}
+  .job::before{left:24px;top:-28px}
+  .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .contactgrid{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+}
+
+
+/* thanks + game */
+.thanks{text-align:center;max-width:720px;margin:0 auto 28px}
+.thanks h2{font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin-bottom:10px}
+.thanks p{color:var(--mute);margin:0;font-size:17px}
+.arcade{max-width:1100px;margin:0 auto}
+.gwin{border-radius:20px;border:1px solid var(--line2);background:var(--bg2);overflow:hidden;display:flex;flex-direction:column}
+.gbar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:500 13px "JetBrains Mono",monospace;color:var(--mute)}
+.gbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57;display:block}
+.gbar i:nth-child(2){background:#febc2e}.gbar i:nth-child(3){background:#28c840}
+.gbar span{margin-left:8px}
+.gbar .gstat{margin-left:auto;color:var(--ink);white-space:nowrap}
+.gstage{position:relative}
+.gstage canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer;outline:none}
+.gstage canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.gover{position:absolute;inset:0;display:grid;place-items:center;padding:14px;background:rgba(8,9,13,.72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.gover[hidden]{display:none}
+@media(max-width:600px){#gend{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:16px 14px 6px}.gbox p{font-size:14px}#gstart .gbox p{margin-bottom:8px}}
+.gbox{text-align:center;max-width:380px;width:100%}
+.gbox h3{font-size:clamp(20px,3vw,26px);margin-bottom:6px}
+.gbox p{margin:0 0 12px;color:var(--mute);font-size:15px}
+.gbox .big{font:800 clamp(30px,5vw,44px) Sora,sans-serif;color:var(--ink);margin:4px 0}
+.gform{display:flex;gap:8px;margin:10px 0}
+.gform[hidden]{display:none}
+.gform .btn.primary{width:auto;flex:none;min-height:46px}
+.gform input{flex:1;min-width:0;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:0 12px;min-height:46px}
+.gform input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.grow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gkeys{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:10px 14px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+.gkeys kbd{font:500 12px "JetBrains Mono",monospace;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--mute);background:var(--card)}
+.gtouch{display:none;gap:10px;padding:0 14px 14px}
+.gtouch button{flex:1;min-height:54px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:600 16px Inter,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.gtouch button:active{background:color-mix(in srgb,var(--acc) 25%,transparent)}
+@media(max-width:760px),(hover:none) and (pointer:coarse){.gtouch{display:flex}.gkeys{display:none}}
+.lb{border-radius:20px;border:1px solid var(--line2);background:var(--bg2);padding:18px;display:flex;flex-direction:column}
+.lb h3{font-size:18px;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.lb .lbsub{font-size:13px;color:var(--dim);margin:0 0 12px}
+.lb ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.lb li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;font-size:14px}
+.lb li:nth-child(odd){background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.lb li.me{background:color-mix(in srgb,var(--acc) 20%,transparent);outline:1px solid color-mix(in srgb,var(--acc) 50%,transparent)}
+.lb .rk{font:600 13px "JetBrains Mono",monospace;color:var(--dim)}
+.lb li:nth-child(1) .rk{color:#fbbf24}.lb li:nth-child(2) .rk{color:#cbd5e1}.lb li:nth-child(3) .rk{color:#d97706}
+.lb .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.lb .nm small{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--dim)}
+.lb .sc{font:600 14px "JetBrains Mono",monospace;text-align:right}
+.lb .best{margin-top:auto;padding-top:12px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
+.lb .best b{color:var(--ink);font-family:"JetBrains Mono",monospace}
+
+
+/* coming soon + newsletter */
+.soon{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:1100px;margin:0 auto 44px;
+  padding:clamp(22px,3.5vw,40px);border-radius:24px;border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);
+  background:radial-gradient(ellipse 60% 90% at 0% 0%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),radial-gradient(ellipse 50% 80% at 100% 100%,color-mix(in srgb,var(--acc2) 10%,transparent),transparent 70%),var(--bg2)}
+@media(max-width:820px){.soon{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;font:600 13px Inter,sans-serif;color:var(--acc2);border:1px solid color-mix(in srgb,var(--acc2) 45%,transparent);background:color-mix(in srgb,var(--acc2) 10%,transparent)}
+.pill b{width:7px;height:7px;border-radius:50%;background:var(--acc2);animation:pulse2 1.8s ease-in-out infinite}
+@keyframes pulse2{50%{opacity:.3}}
+.soon h3{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:14px 0 10px}
+.soon-txt p{color:var(--mute);margin:0 0 16px;max-width:56ch}
+.soon-tags .tag{font-family:Inter,sans-serif;font-size:14px}
+.nl label{display:block;font-weight:600;font-size:15px;margin-bottom:10px}
+.nlrow{display:flex;gap:8px;flex-wrap:wrap}
+.nlrow input{flex:1 1 200px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:0 14px;min-height:50px}
+.nlrow input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.nl .btn.primary{width:auto;flex:none;min-height:50px;padding:0 22px}
+@media(max-width:420px){.nl .btn.primary{flex:1 1 100%}}
+.nl .formmsg{margin-top:10px}
+.nl .note{text-align:left;margin-top:10px}
+.beat{text-align:center;color:var(--mute);font-size:17px;margin:0 0 10px}
+.hs{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;margin:0 auto 18px;padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08);font-size:15px;color:var(--mute);flex-wrap:wrap;text-align:center}
+.hs b{color:#fbbf24;font-family:"JetBrains Mono",monospace;font-weight:600}
+.hs .hs-n{color:var(--ink);font-family:Inter,sans-serif}
+
+/* mobile action bar */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px;padding:8px;border-radius:18px;
+  background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.bar .btn{flex:1;white-space:nowrap}
+@media(max-width:760px){.bar{display:flex}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+
+<nav class="top">
+  <div class="navrow">
+    <a class="logo" href="#" aria-label="Gavriil Ilikidis — top"><i>GI</i><span class="lname">Gavriil Ilikidis</span></a>
+    <div class="menu" id="mainmenu">
+      <a href="#freelance" class="hot">Freelance</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#hobbies">Hobbies</a>
+    </div>
+    <div class="navend">
+    <a class="btn primary" href="Gavriil_Ilikidis_CV.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>CV</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="el" aria-pressed="false">EL</button>
+    </div>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainmenu"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
-    <div class="id">
-      <img class="photo" src="photo.jpg" alt="Gavriil Ilikidis" width="112" height="112">
-      <div>
-        <h1>Gavriil Ilikidis</h1>
-        <div class="role">Software Engineer · Backend &amp; Data</div>
-        <div class="loc">Thessaloniki, Greece</div>
+    <div class="rv">
+      <div class="badges"><a class="badge live" href="#freelance"><b></b>Available for freelance projects</a></div>
+      <h1>Gavriil <span class="grad">Ilikidis</span></h1>
+      <p class="lead"><strong>Software Engineer · Backend &amp; Data.</strong> I build REST APIs with Java/Spring Boot and data pipelines in Python, and ship them with Docker. On the data side, I’ve cleansed and enriched large-scale CRM datasets, designed MySQL and PostgreSQL databases with triggers and stored procedures, and built web scraping pipelines — plus a YOLOv8 computer-vision system that analyses drone imagery.</p>
+      <div class="cta">
+        <a class="btn primary" href="Gavriil_Ilikidis_CV.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/gavriil-ilikidis/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/igabriel07" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
+      </div>
+      <div class="contact">
+        <a href="mailto:gabrielilikidis@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>gabrielilikidis@gmail.com</a>
+        <a href="tel:+306982327835" style="white-space:nowrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+30 698 232 7835</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Thessaloniki, Greece</span>
       </div>
     </div>
-    <nav class="actions" aria-label="Links">
-      <a class="btn primary" id="cvbtn" href="Gavriil_Ilikidis_CV.pdf" download>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        <span>Download CV<small>PDF, 1 page</small></span></a>
-      <a class="btn" href="https://www.linkedin.com/in/gavriil-ilikidis/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-        <span>LinkedIn<small>gavriil-ilikidis</small></span></a>
-      <a class="btn" href="https://github.com/igabriel07" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>
-        <span>GitHub<small>igabriel07</small></span></a>
-    </nav>
-    <p class="mail">Email: <a href="mailto:gabrielilikidis@gmail.com">gabrielilikidis@gmail.com</a><br>Phone: <a href="tel:+306982327835" style="white-space:nowrap">+30 698 232 7835</a></p>
+    <div class="portrait rv">
+      <img src="photo.jpg" alt="Gavriil Ilikidis" width="340" height="340">
+      <div class="chip-float"><span>&gt;</span> java · python · sql</div>
+    </div>
   </div>
 </header>
 
-<main class="band">
-  <div class="wrap grid">
-    <div>
-      <section class="card">
-        <h2>Profile</h2>
-        <p class="summary">Software Engineer with hands-on backend experience in Java/Spring Boot, Python, SQL and REST APIs. Strong background in databases, data processing and computer vision, including a YOLOv8 pipeline delivered for a client. Experienced across the full cycle, from requirements to Docker deployment, in cross-functional, international teams.</p>
-      </section>
-      <section class="card">
-        <h2>Experience</h2>
-        <div class="job"><h3>Data Steward — Veeva Systems</h3>
-          <div class="meta"><span>Thessaloniki</span><span>Nov 2025 – Jul 2026</span></div>
-          <p>Cleansed and enriched large-scale CRM datasets under strict data governance standards.</p></div>
-        <div class="job"><h3>Software Engineer (Freelance) — Toposol</h3>
-          <div class="meta"><span>Computer Vision for PV fault detection</span><span>Sep 2025 – Mar 2026</span></div>
-          <p>End-to-end Python app detecting photovoltaic faults in thermal drone imagery with YOLOv8, auto-generated PDF reports, Dockerized.</p></div>
-        <div class="job"><h3>Software Engineering Intern — FoodTec Solutions</h3>
-          <div class="meta"><span>Thessaloniki</span><span>Apr 2023 – Oct 2023</span></div>
-          <p>Moved from QA to Java development; built features and automated tests for production applications.</p></div>
-      </section>
-      <section class="card">
-        <h2>Education</h2>
-        <div class="job"><h3>BSc Information Technology Engineering</h3>
-          <div class="meta"><span>International Hellenic University</span><span>Jul 2025</span></div></div>
-      </section>
-    </div>
-    <div>
-      <section class="card proj">
-        <h2>Projects</h2>
-        <div class="job"><h3>Library Management REST API</h3>
-          <div class="meta"><span>Java 17 · Spring Boot · PostgreSQL · Docker</span></div>
-          <p>Business rules for stock and loans, Swagger docs, 44 automated tests.</p>
-          <p><a href="https://github.com/igabriel07/library-api" target="_blank" rel="noopener">github.com/igabriel07/library-api</a></p></div>
-        <div class="job"><h3>Bibliometric Database (BSc thesis)</h3>
-          <div class="meta"><span>Python · Selenium · MySQL · PHP</span></div>
-          <p>Web scraping pipeline feeding MySQL, exposed through a REST API.</p>
-          <p><a href="https://github.com/igabriel07/Bibliometric-Database-for-Greek-Computer-Science-Departments" target="_blank" rel="noopener">View on GitHub</a></p></div>
-      </section>
-      <section class="card">
-        <h2>Skills</h2>
-        <div class="skill"><b>Languages</b><div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PHP</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
-        <div class="skill"><b>Backend &amp; data</b><div class="tags"><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">JDBC</span></div></div>
-        <div class="skill"><b>Testing</b><div class="tags"><span class="tag">JUnit</span><span class="tag">Mockito</span><span class="tag">QA</span></div></div>
-        <div class="skill"><b>Tools &amp; more</b><div class="tags"><span class="tag">Docker</span><span class="tag">Git</span><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">YOLOv8</span><span class="tag">React</span><span class="tag">Linux</span></div></div>
-        <div class="skill"><b>Spoken</b><div class="tags"><span class="tag">Greek (native)</span><span class="tag">English (professional)</span></div></div>
-      </section>
+<section class="s" id="freelance">
+  <div class="wrap">
+    <div class="fl rv">
+      <div class="head"><div><span class="k">// freelance</span><h2>Have an idea? I’ll build the software for it.</h2>
+        <p>I take on freelance projects of any kind — web and desktop apps, websites, automations, data tools and integrations. Whatever software you need, from a small script to a complete system, I can design, build and deliver it.</p></div>
+        <a class="btn primary" href="#contact">Get a free quote</a></div>
+      <div class="who"><span>For individuals</span><span>For small businesses</span><span>For companies</span></div>
+      <button class="more" type="button" aria-expanded="false" aria-controls="flmore" id="flbtn">
+        <span class="more-txt"><b>See what I can build for you</b><small>8 services · how we work together</small></span>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div class="collapse" id="flmore"><div class="collapse-in">
+      <div class="svc">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div><h3>Custom software</h3><p>Any idea turned into working software — tailored to how you or your business actually works.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Web apps &amp; websites</h3><p>Modern websites, booking or ordering systems, dashboards and admin panels that work great on mobile.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>Automation</h3><p>Turn repetitive manual work into automatic flows: Excel/CSV, files, emails, scheduled jobs and PDF reports.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 8h20"/><path d="M6 5.5h.01M9 5.5h.01"/></svg></div><h3>Desktop apps &amp; tools</h3><p>Programs and internal tools for your team — inventory, invoicing helpers, file processors and more.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/></svg></div><h3>APIs &amp; integrations</h3><p>Connect the tools you already use and make them talk to each other; robust backend services.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Data &amp; databases</h3><p>Database design, migrations, cleanup of messy data and reports that answer your questions.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Web scraping</h3><p>Collect prices, listings or public data from websites automatically, delivered clean in Excel or a database.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>AI &amp; computer vision</h3><p>Image analysis and object detection with YOLOv8 — like the drone-imagery fault detection system I delivered.</p></div>
+      </div>
+      <ol class="steps">
+        <li><span><b>Tell me what you need</b>Fill in the form below — a few lines are enough.</span></li>
+        <li><span><b>Free quote</b>I reply with a plan, timeline and price.</span></li>
+        <li><span><b>Build &amp; deliver</b>You get a working solution plus support.</span></li>
+      </ol>
+      </div></div>
     </div>
   </div>
-</main>
-<footer>Gavriil Ilikidis · Thessaloniki</footer>
+</section>
+
+<section class="s" id="experience">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">// experience</span><h2>Where I’ve worked</h2></div></div>
+    <div class="tl">
+      <article class="card job rv">
+        <div class="top"><h3>Data Steward</h3><span class="when">Nov 2025 – Jul 2026</span></div>
+        <div class="org">Veeva Systems · Thessaloniki</div>
+        <ul>
+          <li>Cleansed and enriched large-scale CRM datasets, improving accuracy, consistency and completeness.</li>
+          <li>Resolved complex data issues with cross-functional teams, keeping systems reliable for end users.</li>
+          <li>Enforced strict data governance and regulatory standards for customer records.</li>
+        </ul>
+      </article>
+      <article class="card job rv">
+        <div class="top"><h3>Software Engineer — Freelance</h3><span class="when">Sep 2025 – Mar 2026</span></div>
+        <div class="org">Toposol · Computer Vision System for PV Fault Detection</div>
+        <ul>
+          <li>Delivered an end-to-end Python application detecting photovoltaic faults in thermal drone imagery with YOLOv8.</li>
+          <li>Designed a pipeline that analyses imagery far faster than manual review and auto-generates PDF reports.</li>
+          <li>Containerized the application and supporting services with Docker.</li>
+        </ul>
+      </article>
+      <article class="card job rv">
+        <div class="top"><h3>Software Engineering Intern</h3><span class="when">Apr 2023 – Oct 2023</span></div>
+        <div class="org">FoodTec Solutions · Thessaloniki</div>
+        <ul>
+          <li>Advanced from QA to Java development, contributing production features across the SDLC.</li>
+          <li>Engineered and optimized features in Java-based applications.</li>
+          <li>Developed automated tests and pre-release validation, reducing regressions.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="projects">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">// projects</span><h2>Things I’ve built</h2></div>
+      <a class="btn" href="https://github.com/igabriel07" target="_blank" rel="noopener">All repos on GitHub →</a></div>
+    <div class="grid2">
+      <a class="card proj rv" href="https://github.com/igabriel07/library-api" target="_blank" rel="noopener">
+        <span class="when">Sep 2026</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+        <h3>Library Management REST API</h3>
+        <p>REST API with business rules for stock availability and loans, validation, Swagger docs and 44 automated tests.</p>
+        <div class="tags"><span class="tag">Java 17</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">JUnit</span><span class="tag">Mockito</span></div>
+        <span class="go">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+      <a class="card proj rv" href="https://github.com/igabriel07/Bibliometric-Database-for-Greek-Computer-Science-Departments" target="_blank" rel="noopener">
+        <span class="when">May 2025</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3>Bibliometric Database <span style="color:var(--dim);font-weight:600">· BSc thesis</span></h3>
+        <p>Web scraping pipeline feeding a MySQL database with triggers and stored procedures, exposed through a REST API.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">MySQL</span><span class="tag">PHP</span></div>
+        <span class="go">View repository <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="skills">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">// skills</span><h2>Tech stack</h2></div></div>
+    <div class="skills">
+      <div class="card rv"><h3>Languages</h3><div class="tags"><span class="tag">Java</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">PHP</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">TypeScript</span></div></div>
+      <div class="card rv"><h3>Backend &amp; data</h3><div class="tags"><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">JDBC</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">Data Modeling</span><span class="tag">Stored Procedures</span></div></div>
+      <div class="card rv"><h3>Testing</h3><div class="tags"><span class="tag">JUnit</span><span class="tag">Mockito</span><span class="tag">Unit &amp; Integration</span><span class="tag">Automated QA</span></div></div>
+      <div class="card rv"><h3>DevOps &amp; tools</h3><div class="tags"><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">GitLab</span><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">Postman</span><span class="tag">Linux</span><span class="tag">Bash</span></div></div>
+      <div class="card rv"><h3>CV &amp; automation</h3><div class="tags"><span class="tag">YOLOv8</span><span class="tag">Image Processing</span><span class="tag">Selenium</span></div></div>
+      <div class="card rv"><h3>Frontend</h3><div class="tags"><span class="tag">React</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="education">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">// education</span><h2>Education &amp; more</h2></div></div>
+    <div class="edu">
+      <div class="card rv">
+        <span class="when">Jul 2025</span>
+        <h3 style="margin-top:6px">BSc in Information Technology Engineering</h3>
+        <p>International Hellenic University, Sindos · Thesis on a bibliometric database for Greek CS departments · Peer tutor in programming &amp; databases.</p>
+      </div>
+      <div class="card rv">
+        <span class="when">Additional</span>
+        <h3 style="margin-top:6px">Languages &amp; extras</h3>
+        <p>Greek (native) · English (professional working proficiency). Military service completed · Driving licence A &amp; B, own car · Volunteer at Kivotos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="contact">
+  <div class="wrap contactgrid">
+    <div class="side rv">
+      <span class="k">// contact</span>
+      <h2 style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:14px">Let’s talk about your project.</h2>
+      <p>Freelance project, job opportunity or just a question — send me a message and I’ll get back to you, usually within 24 hours.</p>
+      <a class="line" href="mailto:gabrielilikidis@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>gabrielilikidis@gmail.com</a>
+      <a class="line" href="tel:+306982327835"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+30 698 232 7835</a>
+      <div class="cta"><a class="btn primary" href="Gavriil_Ilikidis_CV.pdf" download>Download CV</a></div>
+    </div>
+    <form class="card rv" id="cform" novalidate>
+      <div class="f"><label>I am</label>
+        <div class="seg">
+          <label><input type="radio" name="client_type" value="Individual" checked><span>An individual</span></label>
+          <label><input type="radio" name="client_type" value="Business / Company"><span>A business</span></label>
+          <label><input type="radio" name="client_type" value="Recruiter"><span>A recruiter</span></label>
+        </div></div>
+      <div class="row2">
+        <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="ph">Phone <i>(optional)</i></label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="sv">What do you need?</label>
+          <select id="sv" name="service">
+            <option>Custom software / app</option><option>Website / web app</option><option>Process automation</option><option>Web scraping / data collection</option><option>API / integration</option>
+            <option>Database / data cleanup</option><option>Computer vision</option><option>Desktop app / internal tool</option>
+            <option>Job opportunity</option><option>Something else</option>
+          </select></div>
+      </div>
+      <div class="f"><label for="ms">Message</label><textarea id="ms" name="message" required placeholder="Briefly describe what you’d like to automate or build…"></textarea></div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="formmsg" id="fmsg" role="status"></div>
+      <button class="btn primary" type="submit" id="fbtn">Send message</button>
+      <p class="note">Your details are used only to reply to you.</p>
+    </form>
+  </div>
+</section>
+
+<section class="s" id="hobbies">
+  <div class="wrap">
+    <div class="head rv"><div><span class="k">// off the keyboard</span><h2>Hobbies</h2></div></div>
+    <div class="hob">
+      <div class="card rv">
+        <div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg></div><div><h3>Hiking</h3><div class="sub">Mountains, trails &amp; climbing routes</div></div></div>
+        <div class="hl">Recent highlights</div>
+        <ul class="hl-list">
+          <li><div><b>Via Ferrata Gavros</b><span>Meteora–Pyli Geopark, Thessaly · difficulty D</span><br><a href="https://www.unknownmeteora.com/via-ferrata-gavros" target="_blank" rel="noopener">See the route ↗</a></div></li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4" r="2"/><path d="m6 21 4-6 3 2v4"/><path d="m4 11 4-3 4 1 3 4 4 1"/><path d="m10 15-1-4"/></svg></div><div><h3>Running</h3><div class="sub">Road races &amp; night runs</div></div></div>
+        <div class="hl">Recent highlights</div>
+        <ul class="hl-list">
+          <li><div><b>Olympic Day Run</b><span>November 2026</span></div></li>
+          <li><div><b>Thessaloniki International Night Half Marathon – ZeniΘ</b><span>Half marathon · 21.1 km</span></div></li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 2v5M16 10l5-1M14.5 14.5l2.5 4M9.5 14.5 7 18.5M8 10 3 9"/></svg></div><div><h3>Football</h3><div class="sub">Team sports for many years</div></div></div>
+        <div class="hl">Recent highlights</div>
+        <ul class="hl-list">
+          <li><div><b>Nikoloudis 8x8 league</b><span>Playing since 2019</span></div></li>
+        </ul>
+      </div>
+      <div class="card rv">
+        <div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h4M8 9v4"/><path d="M15 12h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-3.95 3.4L2 14.6A2.9 2.9 0 0 0 7 17l1.5-2h7l1.5 2a2.9 2.9 0 0 0 5-2.4l-.75-6.2A4 4 0 0 0 17.3 5z"/></svg></div><div><h3>Gaming</h3><div class="sub">Team-based tactical games</div></div></div>
+        <div class="hl">Favourites</div>
+        <ul class="hl-list">
+          <li><div><b>Counter-Strike 2</b><span>Teamwork, communication &amp; quick decisions</span></div></li>
+          <li><div><b>PUBG: Battlegrounds</b><span>Strategy, positioning &amp; staying calm under pressure</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="play">
+  <div class="wrap">
+    <div class="thanks rv">
+      <span class="k">// thanks</span>
+      <h2>Thanks for visiting my site!</h2>
+    </div>
+    <div class="soon rv">
+      <div class="soon-txt">
+        <span class="pill"><b></b>Coming soon</span>
+        <h3>New apps, games &amp; tools are on the way.</h3>
+        <p>I’m building new side projects in my free time. Subscribe and be the first to know when something launches — no spam, just the occasional update.</p>
+        <div class="tags soon-tags"><span class="tag">📱 Apps</span><span class="tag">🎮 Games</span><span class="tag">🛠️ Tools</span><span class="tag">🌐 Open source</span></div>
+      </div>
+      <form class="nl" id="nlform" novalidate>
+        <label for="nlemail">Get updates by email</label>
+        <div class="nlrow">
+          <input id="nlemail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="btn primary" type="submit" id="nlbtn">Subscribe</button>
+        </div>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="formmsg" id="nlmsg" role="status"></div>
+        <p class="note">You can unsubscribe anytime — just reply to any email.</p>
+      </form>
+    </div>
+    <p class="beat rv">Before you go — can you beat the high score?</p>
+    <div class="hs rv" id="hs"><span class="hs-ico">🏆</span><span><span class="hs-l">High score</span> <b id="hsval">24,860</b> <span class="hs-by">by</span> <b class="hs-n" id="hsname">NullPointer</b></span></div>
+    <div class="arcade rv">
+      <div class="gwin">
+        <div class="gbar"><i></i><i></i><i></i><span>bug-runner.exe</span><span class="gstat" id="gstat">0</span></div>
+        <div class="gstage">
+          <canvas id="gcv" width="900" height="280" tabindex="0" aria-label="Bug Runner game"></canvas>
+          <div class="gover" id="gstart">
+            <div class="gbox">
+              <h3>Bug Runner</h3>
+              <p>Jump over the bugs and drones — but watch out for the high ones. Every stage gets faster.</p>
+              <div class="grow"><button class="btn primary" type="button" id="gplay">Play</button></div>
+            </div>
+          </div>
+          <div class="gover" id="gend" hidden>
+            <div class="gbox">
+              <h3>Game over</h3>
+              <div class="big" id="gscore">0</div>
+              <p id="gstagetxt"></p>
+              <div class="grow"><button class="btn" type="button" id="gagain">Play again</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="gtouch"><button type="button" id="tjump">Jump</button></div>
+        <div class="gkeys"><span><kbd>Space</kbd> / <kbd>Click</kbd> Jump · press twice for a double jump</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Gavriil Ilikidis · Thessaloniki</footer>
+
+<div class="bar" role="navigation" aria-label="Quick actions">
+  <a class="btn primary" href="Gavriil_Ilikidis_CV.pdf" download>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-el="Βιογραφικό">Download CV</span></a>
+  <a class="icon" href="https://www.linkedin.com/in/gavriil-ilikidis/" target="_blank" rel="noopener" aria-label="LinkedIn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+  <a class="icon" href="https://github.com/igabriel07" target="_blank" rel="noopener" aria-label="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
+  <a class="icon" href="tel:+306982327835" aria-label="Call">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<script>
+
+const EL={"Gaming": "Gaming", "Team-based tactical games": "Ομαδικά παιχνίδια τακτικής", "Favourites": "Αγαπημένα", "Teamwork, communication & quick decisions": "Ομαδικότητα, επικοινωνία & γρήγορες αποφάσεις", "Strategy, positioning & staying calm under pressure": "Στρατηγική, τοποθέτηση & ψυχραιμία υπό πίεση", "High score": "Ρεκόρ", "by": "από", "You": "Εσύ", "Coming soon": "Έρχεται σύντομα", "New apps, games & tools are on the way.": "Νέες εφαρμογές, παιχνίδια & εργαλεία έρχονται.", "I’m building new side projects in my free time. Subscribe and be the first to know when something launches — no spam, just the occasional update.": "Φτιάχνω νέα projects στον ελεύθερο χρόνο μου. Γράψου και μάθε πρώτος όταν κυκλοφορήσει κάτι καινούριο — χωρίς spam, μόνο μια ενημέρωση πού και πού.", "📱 Apps": "📱 Εφαρμογές", "🎮 Games": "🎮 Παιχνίδια", "🛠️ Tools": "🛠️ Εργαλεία", "🌐 Open source": "🌐 Open source", "Get updates by email": "Λάβε ενημερώσεις στο email σου", "Subscribe": "Εγγραφή", "Subscribing…": "Εγγραφή…", "You can unsubscribe anytime — just reply to any email.": "Μπορείς να διαγραφείς όποτε θέλεις — απλώς απάντησε σε οποιοδήποτε email.", "You’re in! I’ll let you know when something new launches.": "Έγινε! Θα σε ενημερώσω όταν κυκλοφορήσει κάτι νέο.", "Sorry, something went wrong. Please try again later.": "Κάτι πήγε στραβά. Δοκίμασε ξανά αργότερα.", "you@example.com": "onoma@email.com", "// thanks": "// ευχαριστώ", "Thanks for visiting my site!": "Ευχαριστώ για την επίσκεψη!", "Before you go — can you beat the high score?": "Πριν φύγεις — μπορείς να σπάσεις το ρεκόρ;", "Jump over the bugs and drones — but watch out for the high ones. Every stage gets faster.": "Πήδα πάνω από τα bugs και τα drones — αλλά πρόσεχε τα ψηλά. Κάθε επίπεδο γίνεται πιο γρήγορο.", "Click": "Κλικ", "Jump · press twice for a double jump": "Άλμα · πάτα δύο φορές για διπλό άλμα", "Play": "Παίξε", "Game over": "Game over", "Your username": "Το username σου", "Save": "Αποθήκευση", "Play again": "Ξαναπαίξε", "Jump": "Άλμα", "Duck": "Σκύψε", "Jump (twice for double jump)": "Άλμα (δύο φορές για διπλό άλμα)", "🏆 Leaderboard": "🏆 Κατάταξη", "Top 10 on this device": "Top 10 σε αυτή τη συσκευή", "Your best": "Το ρεκόρ σου", "Leaderboard": "Κατάταξη", "Bug Runner game": "Παιχνίδι Bug Runner", "Stage": "Επίπεδο", "You reached": "Έφτασες στο", "new personal best!": "νέο προσωπικό ρεκόρ!", "Saved! You are": "Αποθηκεύτηκε! Είσαι", "on the leaderboard.": "στην κατάταξη.", "Saved! Keep playing to reach the top 10.": "Αποθηκεύτηκε! Συνέχισε να παίζεις για να μπεις στο top 10.", "Menu": "Μενού", "Gavriil Ilikidis": "Γαβριήλ Ηλικίδης", "Gavriil": "Γαβριήλ", "Ilikidis": "Ηλικίδης", "Freelance": "Freelance", "Experience": "Εμπειρία", "Projects": "Projects", "Skills": "Δεξιότητες", "Education": "Σπουδές", "Hobbies": "Hobbies", "Available for freelance projects": "Διαθέσιμος για freelance projects", "Thessaloniki, Greece": "Θεσσαλονίκη", "Software Engineer · Backend & Data.": "Software Engineer · Backend & Data.", "I build REST APIs with Java/Spring Boot and data pipelines in Python, and ship them with Docker. On the data side, I’ve cleansed and enriched large-scale CRM datasets, designed MySQL and PostgreSQL databases with triggers and stored procedures, and built web scraping pipelines — plus a YOLOv8 computer-vision system that analyses drone imagery.": "Αναπτύσσω REST APIs με Java/Spring Boot και data pipelines σε Python, και τα κάνω deploy με Docker. Στα δεδομένα, έχω καθαρίσει και εμπλουτίσει μεγάλα σύνολα δεδομένων CRM, έχω σχεδιάσει βάσεις MySQL και PostgreSQL με triggers και stored procedures και έχω φτιάξει pipelines web scraping — καθώς και ένα σύστημα computer vision με YOLOv8 που αναλύει εικόνες drone.", "Download CV": "Λήψη βιογραφικού", "// freelance": "// freelance", "Have an idea? I’ll build the software for it.": "Έχεις μια ιδέα; Φτιάχνω το software που χρειάζεσαι.", "I take on freelance projects of any kind — web and desktop apps, websites, automations, data tools and integrations. Whatever software you need, from a small script to a complete system, I can design, build and deliver it.": "Αναλαμβάνω freelance projects κάθε είδους — web και desktop εφαρμογές, ιστοσελίδες, αυτοματοποιήσεις, εργαλεία δεδομένων και διασυνδέσεις συστημάτων. Ό,τι software κι αν χρειάζεσαι, από ένα μικρό script μέχρι ένα ολοκληρωμένο σύστημα, μπορώ να το σχεδιάσω, να το υλοποιήσω και να σου το παραδώσω.", "Get a free quote": "Ζήτα δωρεάν προσφορά", "For individuals": "Για ιδιώτες", "For small businesses": "Για μικρές επιχειρήσεις", "For companies": "Για εταιρείες", "See what I can build for you": "Δες τι μπορώ να φτιάξω για σένα", "Hide services": "Απόκρυψη υπηρεσιών", "8 services · how we work together": "8 υπηρεσίες · πώς συνεργαζόμαστε", "Custom software": "Software κατά παραγγελία", "Any idea turned into working software — tailored to how you or your business actually works.": "Κάθε ιδέα γίνεται λειτουργικό software — προσαρμοσμένο στον τρόπο που δουλεύεις εσύ ή η επιχείρησή σου.", "Web apps & websites": "Web εφαρμογές & ιστοσελίδες", "Modern websites, booking or ordering systems, dashboards and admin panels that work great on mobile.": "Σύγχρονες ιστοσελίδες, συστήματα κρατήσεων ή παραγγελιών, dashboards και πάνελ διαχείρισης που δουλεύουν άψογα και στο κινητό.", "Automation": "Αυτοματοποιήσεις", "Turn repetitive manual work into automatic flows: Excel/CSV, files, emails, scheduled jobs and PDF reports.": "Μετατρέπω τις επαναλαμβανόμενες χειροκίνητες εργασίες σε αυτόματες διαδικασίες: Excel/CSV, αρχεία, emails, προγραμματισμένες εργασίες και αναφορές PDF.", "Desktop apps & tools": "Desktop εφαρμογές & εργαλεία", "Programs and internal tools for your team — inventory, invoicing helpers, file processors and more.": "Προγράμματα και εσωτερικά εργαλεία για την ομάδα σου — αποθήκη, βοηθήματα τιμολόγησης, επεξεργασία αρχείων και πολλά άλλα.", "APIs & integrations": "APIs & διασυνδέσεις", "Connect the tools you already use and make them talk to each other; robust backend services.": "Συνδέω τα εργαλεία που ήδη χρησιμοποιείς ώστε να «μιλάνε» μεταξύ τους· αξιόπιστα backend services.", "Data & databases": "Δεδομένα & βάσεις δεδομένων", "Database design, migrations, cleanup of messy data and reports that answer your questions.": "Σχεδιασμός βάσεων δεδομένων, μεταφορά δεδομένων, καθαρισμός «βρώμικων» δεδομένων και αναφορές που απαντούν στα ερωτήματά σου.", "Web scraping": "Web scraping", "Collect prices, listings or public data from websites automatically, delivered clean in Excel or a database.": "Αυτόματη συλλογή τιμών, αγγελιών ή δημόσιων δεδομένων από ιστοσελίδες, παραδοτέα καθαρά σε Excel ή σε βάση δεδομένων.", "AI & computer vision": "AI & computer vision", "Image analysis and object detection with YOLOv8 — like the drone-imagery fault detection system I delivered.": "Ανάλυση εικόνας και ανίχνευση αντικειμένων με YOLOv8 — όπως το σύστημα εντοπισμού βλαβών από εικόνες drone που παρέδωσα.", "Tell me what you need": "Πες μου τι χρειάζεσαι", "Fill in the form below — a few lines are enough.": "Συμπλήρωσε τη φόρμα παρακάτω — λίγες γραμμές αρκούν.", "Free quote": "Δωρεάν προσφορά", "I reply with a plan, timeline and price.": "Σου απαντώ με πλάνο, χρονοδιάγραμμα και τιμή.", "Build & deliver": "Υλοποίηση & παράδοση", "You get a working solution plus support.": "Παίρνεις μια λύση που δουλεύει, μαζί με υποστήριξη.", "// experience": "// εμπειρία", "Where I’ve worked": "Πού έχω δουλέψει", "Nov 2025 – Jul 2026": "Νοέ 2025 – Ιούλ 2026", "Veeva Systems · Thessaloniki": "Veeva Systems · Θεσσαλονίκη", "Cleansed and enriched large-scale CRM datasets, improving accuracy, consistency and completeness.": "Καθαρισμός και εμπλουτισμός μεγάλων συνόλων δεδομένων CRM, βελτιώνοντας την ακρίβεια, τη συνέπεια και την πληρότητά τους.", "Resolved complex data issues with cross-functional teams, keeping systems reliable for end users.": "Επίλυση σύνθετων προβλημάτων δεδομένων σε συνεργασία με διατμηματικές ομάδες, διατηρώντας τα συστήματα αξιόπιστα για τους τελικούς χρήστες.", "Enforced strict data governance and regulatory standards for customer records.": "Τήρηση αυστηρών προτύπων διακυβέρνησης δεδομένων και κανονιστικών απαιτήσεων στα αρχεία πελατών.", "Software Engineer — Freelance": "Software Engineer — Freelance", "Sep 2025 – Mar 2026": "Σεπ 2025 – Μάρ 2026", "Toposol · Computer Vision System for PV Fault Detection": "Toposol · Σύστημα computer vision για εντοπισμό βλαβών σε φωτοβολταϊκά", "Delivered an end-to-end Python application detecting photovoltaic faults in thermal drone imagery with YOLOv8.": "Παράδοση ολοκληρωμένης εφαρμογής Python που εντοπίζει βλάβες σε φωτοβολταϊκά από θερμικές εικόνες drone με YOLOv8.", "Designed a pipeline that analyses imagery far faster than manual review and auto-generates PDF reports.": "Σχεδιασμός pipeline που αναλύει τις εικόνες πολύ γρηγορότερα από τον χειροκίνητο έλεγχο και παράγει αυτόματα αναφορές PDF.", "Containerized the application and supporting services with Docker.": "Containerization της εφαρμογής και των συνοδευτικών υπηρεσιών με Docker.", "Software Engineering Intern": "Software Engineering Intern", "Apr 2023 – Oct 2023": "Απρ 2023 – Οκτ 2023", "FoodTec Solutions · Thessaloniki": "FoodTec Solutions · Θεσσαλονίκη", "Advanced from QA to Java development, contributing production features across the SDLC.": "Εξέλιξη από το QA στην ανάπτυξη σε Java, με συμμετοχή σε λειτουργίες παραγωγής σε όλο τον κύκλο ανάπτυξης (SDLC).", "Engineered and optimized features in Java-based applications.": "Ανάπτυξη και βελτιστοποίηση λειτουργιών σε εφαρμογές Java.", "Developed automated tests and pre-release validation, reducing regressions.": "Ανάπτυξη αυτοματοποιημένων tests και ελέγχων πριν από κάθε release, μειώνοντας τα regressions.", "// projects": "// projects", "Things I’ve built": "Τι έχω φτιάξει", "All repos on GitHub →": "Όλα τα repos στο GitHub →", "Sep 2026": "Σεπ 2026", "REST API with business rules for stock availability and loans, validation, Swagger docs and 44 automated tests.": "REST API με επιχειρησιακούς κανόνες για διαθεσιμότητα αντιτύπων και δανεισμούς, validation, τεκμηρίωση Swagger και 44 αυτοματοποιημένα tests.", "View repository": "Δες το repository", "May 2025": "Μάι 2025", "Bibliometric Database": "Βιβλιομετρική βάση δεδομένων", "· BSc thesis": "· Πτυχιακή εργασία", "Web scraping pipeline feeding a MySQL database with triggers and stored procedures, exposed through a REST API.": "Pipeline web scraping που τροφοδοτεί βάση MySQL με triggers και stored procedures, διαθέσιμη μέσω REST API.", "// skills": "// δεξιότητες", "Tech stack": "Τεχνολογίες", "Languages": "Γλώσσες προγραμματισμού", "Backend & data": "Backend & δεδομένα", "Testing": "Testing", "DevOps & tools": "DevOps & εργαλεία", "CV & automation": "Computer vision & αυτοματοποίηση", "// education": "// σπουδές", "Education & more": "Σπουδές & άλλα", "Jul 2025": "Ιούλ 2025", "BSc in Information Technology Engineering": "Πτυχίο Μηχανικών Πληροφορικής", "International Hellenic University, Sindos · Thesis on a bibliometric database for Greek CS departments · Peer tutor in programming & databases.": "Διεθνές Πανεπιστήμιο της Ελλάδος, Σίνδος · Πτυχιακή εργασία σε βιβλιομετρική βάση δεδομένων για τα ελληνικά τμήματα Πληροφορικής · Βοηθός διδασκαλίας συμφοιτητών σε προγραμματισμό & βάσεις δεδομένων.", "Additional": "Επιπλέον", "Languages & extras": "Γλώσσες & λοιπά", "Greek (native) · English (professional working proficiency). Military service completed · Driving licence A & B, own car · Volunteer at Kivotos.": "Ελληνικά (μητρική) · Αγγλικά (επαγγελματικό επίπεδο). Εκπληρωμένες στρατιωτικές υποχρεώσεις · Δίπλωμα οδήγησης Α & Β, ιδιόκτητο αυτοκίνητο · Εθελοντής στην Κιβωτό.", "// contact": "// επικοινωνία", "Let’s talk about your project.": "Ας μιλήσουμε για το project σου.", "Freelance project, job opportunity or just a question — send me a message and I’ll get back to you, usually within 24 hours.": "Freelance project, πρόταση εργασίας ή απλώς μια ερώτηση — στείλε μου μήνυμα και θα σου απαντήσω, συνήθως μέσα σε 24 ώρες.", "I am": "Είμαι", "An individual": "Ιδιώτης", "A business": "Επιχείρηση", "A recruiter": "Recruiter", "Name": "Όνομα", "Email": "Email", "Phone": "Τηλέφωνο", "(optional)": "(προαιρετικό)", "What do you need?": "Τι χρειάζεσαι;", "Custom software / app": "Software / εφαρμογή", "Website / web app": "Ιστοσελίδα / web εφαρμογή", "Process automation": "Αυτοματοποίηση εργασιών", "Web scraping / data collection": "Web scraping / συλλογή δεδομένων", "API / integration": "API / διασύνδεση συστημάτων", "Database / data cleanup": "Βάση δεδομένων / καθαρισμός δεδομένων", "Computer vision": "Computer vision", "Desktop app / internal tool": "Desktop εφαρμογή / εσωτερικό εργαλείο", "Job opportunity": "Πρόταση εργασίας", "Something else": "Κάτι άλλο", "Message": "Μήνυμα", "Send message": "Αποστολή μηνύματος", "Sending…": "Αποστολή…", "Your details are used only to reply to you.": "Τα στοιχεία σου χρησιμοποιούνται μόνο για να σου απαντήσω.", "Briefly describe what you’d like to automate or build…": "Περίγραψε σύντομα τι θα ήθελες να αυτοματοποιήσεις ή να φτιάξουμε…", "Please fill in your name, email and message.": "Συμπλήρωσε το όνομα, το email και το μήνυμά σου.", "Please enter a valid email address.": "Γράψε ένα έγκυρο email.", "Thanks! Your message was sent — I’ll get back to you soon.": "Ευχαριστώ! Το μήνυμά σου στάλθηκε — θα σου απαντήσω σύντομα.", "Sorry, the message could not be sent. Please email me at gabrielilikidis@gmail.com.": "Δυστυχώς το μήνυμα δεν στάλθηκε. Στείλε μου email στο gabrielilikidis@gmail.com.", "// off the keyboard": "// μακριά από το πληκτρολόγιο", "Hiking": "Πεζοπορία", "Mountains, trails & climbing routes": "Βουνά, μονοπάτια & αναρριχητικές διαδρομές", "Recent highlights": "Πρόσφατα highlights", "Meteora–Pyli Geopark, Thessaly · difficulty D": "Γεωπάρκο Μετεώρων–Πύλης, Θεσσαλία · δυσκολία D", "See the route ↗": "Δες τη διαδρομή ↗", "Running": "Τρέξιμο", "Road races & night runs": "Αγώνες δρόμου & νυχτερινά τρεξίματα", "November 2026": "Νοέμβριος 2026", "Thessaloniki International Night Half Marathon – ZeniΘ": "Διεθνής Νυχτερινός Ημιμαραθώνιος Θεσσαλονίκης – ZeniΘ", "Half marathon · 21.1 km": "Ημιμαραθώνιος · 21,1 χλμ.", "Football": "Ποδόσφαιρο", "Team sports for many years": "Ομαδικά αθλήματα εδώ και χρόνια", "Nikoloudis 8x8 league": "Πρωτάθλημα Nikoloudis 8x8", "Playing since 2019": "Παίζω από το 2019", "© 2026 Gavriil Ilikidis · Thessaloniki": "© 2026 Γαβριήλ Ηλικίδης · Θεσσαλονίκη", "Gavriil Ilikidis — top": "Γαβριήλ Ηλικίδης — αρχή σελίδας", "Quick actions": "Γρήγορες ενέργειες", "Call": "Κλήση", "Gavriil Ilikidis · Software Engineer": "Γαβριήλ Ηλικίδης · Software Engineer"};
+let LANG='en';
+const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
+{
+  const orig=new WeakMap(),attrs=[];
+  // keep submitted values in English
+  document.querySelectorAll('option:not([value])').forEach(o=>o.value=o.textContent.trim());
+  const nodes=[];
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,.lang,[data-el]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while(n=w.nextNode()){const k=n.nodeValue.replace(/\s+/g,' ').trim();if(k&&EL[k]){orig.set(n,n.nodeValue);nodes.push([n,k])}}
+  document.querySelectorAll('[placeholder],[aria-label]').forEach(e=>{for(const a of ['placeholder','aria-label']){const v=e.getAttribute(a);if(v&&EL[v])attrs.push([e,a,v])}});
+  const title=document.title;
+  const btns=document.querySelectorAll('.lang button');
+  const apply=l=>{
+    LANG=l;document.documentElement.lang=l;
+    for(const [node,k] of nodes){const o=orig.get(node);node.nodeValue=l==='el'?o.replace(k,EL[k]):o}
+    for(const [e,a,v] of attrs)e.setAttribute(a,l==='el'?EL[v]:v);
+    document.querySelectorAll('[data-el]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.textContent;e.textContent=l==='el'?e.dataset.el:e.dataset.en});
+    document.title=T(title);
+    if(window.redrawGame)redrawGame();
+    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+    const fb=document.getElementById('flbtn');if(fb){fb.querySelector('b').textContent=T(fb.getAttribute('aria-expanded')==='true'?'Hide services':'See what I can build for you')}
+    for(const id of ['fmsg','nlmsg']){const fm=document.getElementById(id);if(fm){fm.className='formmsg';fm.textContent=''}}
+  };
+  btns.forEach(b=>b.addEventListener('click',()=>{apply(b.dataset.lang);try{localStorage.setItem('lang',b.dataset.lang)}catch(e){}}));
+  let saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
+  const pref=saved==='el'?'el':'en';
+  if(pref==='el')apply('el');
+}
+{
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(el=>io.observe(el));
+  }else els.forEach(el=>el.classList.add('in'));
+}
+
+{
+  const f=document.getElementById('cform'),b=document.getElementById('fbtn'),m=document.getElementById('fmsg');
+  const show=(cls,txt)=>{m.className='formmsg '+cls;m.textContent=txt};
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(f.elements['_honey'].value) return;
+    const el=f.elements,name=el['name'].value.trim(),email=el['email'].value.trim(),msg=el['message'].value.trim();
+    if(!name||!email||!msg){show('err',T('Please fill in your name, email and message.'));return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){show('err',T('Please enter a valid email address.'));return}
+    b.disabled=true;b.textContent=T('Sending…');
+    const data=Object.fromEntries(new FormData(f));delete data._honey;
+    data._subject='New '+data.service+' request — '+name;data.language=LANG==='el'?'Greek':'English';data._template='table';data._replyto=email;
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/gabrielilikidis@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||String(j.success)==='false') throw new Error(j.message||'failed');
+      f.reset();show('ok',T('Thanks! Your message was sent — I’ll get back to you soon.'));
+    }catch(err){
+      show('err',T('Sorry, the message could not be sent. Please email me at gabrielilikidis@gmail.com.'));
+    }finally{b.disabled=false;b.textContent=T('Send message')}
+  });
+}
+
+{
+  const b=document.getElementById('flbtn'),c=document.getElementById('flmore'),t=b.querySelector('b');
+  b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);c.classList.toggle('open',o);t.textContent=T(o?'Hide services':'See what I can build for you')});
+}
+
+{
+  const bt=document.querySelector('.burger'),mn=document.getElementById('mainmenu');
+  const set=o=>{bt.setAttribute('aria-expanded',o);mn.classList.toggle('open',o)};
+  bt.addEventListener('click',()=>set(bt.getAttribute('aria-expanded')!=='true'));
+  mn.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+  document.addEventListener('click',e=>{if(!e.target.closest('nav.top'))set(false)});
+}
+
+{
+  const cv=document.getElementById('gcv'),ctx=cv.getContext('2d');
+  let W=900;const H=280,GY=236;let dpr=1;
+  const $=id=>document.getElementById(id);
+  const startO=$('gstart'),endO=$('gend'),stat=$('gstat');
+  const STAGES=[{at:0,n:'Junior',c:'#2e8bff'},{at:2000,n:'Mid',c:'#22d3ee'},{at:5000,n:'Senior',c:'#a3e635'},{at:9000,n:'Lead',c:'#f59e0b'},{at:15000,n:'Legend',c:'#f43f5e'}];
+  const BK='gi_runner_best';let best=0;try{best=+localStorage.getItem(BK)||0}catch(e){}
+  const stageOf=s=>{let i=0;STAGES.forEach((st,k)=>{if(s>=st.at)i=k});return i};
+  const stageName=i=>T('Stage')+' '+(i+1)+' · '+STAGES[i].n;
+
+  // game state
+  let state='idle',p,obs,score,speed,frame,nextGap,banner,bannerT,last=0,ducking=false,inView=false,shake=0,parts=[];
+  function fit(){
+    const cw=cv.parentElement.clientWidth||900;
+    W=Math.max(520,Math.min(900,Math.round(280*cw/Math.max(190,Math.min(280,cw*0.55)))));
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.aspectRatio=W+'/'+H;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  fit();
+  {
+    let lastCW=cv.parentElement.clientWidth,raf=0;
+    const onResize=()=>{const cw=cv.parentElement.clientWidth;if(cw===lastCW)return;lastCW=cw;cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{const o=W;fit();if(o!==W||state!=='run')draw()})};
+    if('ResizeObserver' in window)new ResizeObserver(onResize).observe(cv.parentElement);else addEventListener('resize',onResize);
+  }
+  const stars=Array.from({length:40},()=>({x:Math.random()*W,y:Math.random()*(GY-60),s:Math.random()*1.6+.4,v:Math.random()*.4+.15}));
+  function reset(){
+    p={x:80,y:GY,vy:0,jumps:0,w:34,h:46};obs=[];score=0;speed=6.2;frame=0;nextGap=60;banner=0;bannerT=0;parts=[];shake=0;
+  }
+  reset();
+  const curStage=()=>stageOf(score);
+  let overAt=0;
+  function jump(){
+    if(state==='over'&&performance.now()-overAt<700)return;
+    if(state!=='run')return start();
+    if(p.jumps<2){p.vy=p.jumps===0?-14.6:-12.2;p.jumps++;for(let i=0;i<6;i++)parts.push({x:p.x+10,y:p.y,vx:-Math.random()*3,vy:-Math.random()*2,l:20})}
+  }
+  function start(){
+    if(state==='run')return;
+    reset();state='run';startO.hidden=true;endO.hidden=true;
+    banner=0;bannerT=110;cv.focus({preventScroll:true});last=performance.now();requestAnimationFrame(loop);
+  }
+  function spawn(st){
+    const types=['bug'];if(st>=1)types.push('bugs','stack');if(st>=2)types.push('drone');if(st>=3)types.push('tall','drone','high');if(st>=4)types.push('bugs','drone');
+    const t=types[Math.floor(Math.random()*types.length)];
+    let o;
+    if(t==='bug')o={t,x:W+20,w:30,h:22,y:GY-22};
+    else if(t==='bugs'){const n=2+Math.floor(Math.random()*(st>=3?2:1));o={t,x:W+20,w:30*n+6*(n-1),h:22,y:GY-22,n}}
+    else if(t==='stack')o={t,x:W+20,w:28,h:48,y:GY-48};
+    else if(t==='tall')o={t,x:W+20,w:30,h:66,y:GY-66};
+    else if(t==='drone')o={t,x:W+20,w:42,h:20,y:GY-56,ph:Math.random()*6};
+    else o={t,x:W+20,w:42,h:20,y:GY-92,ph:Math.random()*6};
+    obs.push(o);
+    const minF=Math.max(32,58-st*5-(st===4?Math.min(6,(score-15000)/4000):0)),rnd=Math.max(24,60-st*7);
+    nextGap=minF+Math.random()*rnd;
+  }
+  function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+  function over(){
+    state='over';shake=14;overAt=performance.now();
+    const s=Math.floor(score),st=curStage();
+    if(s>best){best=s;try{localStorage.setItem(BK,best)}catch(e){}}
+    updHS();
+    $('gscore').textContent=s.toLocaleString('en-US');
+    $('gstagetxt').textContent=T('You reached')+' '+stageName(st)+(s>=best&&s>0?' — '+T('new personal best!'):'');
+    setTimeout(()=>{endO.hidden=false;if(!matchMedia('(hover:none)').matches)$('gagain').focus({preventScroll:true})},450);
+  }
+  function loop(now){
+    if(state!=='run'&&shake<=0){draw();return}
+    let dt=Math.min(2.5,(now-last)/16.667);last=now;
+    if(state==='run'){
+      frame+=dt;
+      const st=curStage();
+      if(st!==banner){banner=st;bannerT=110}
+      if(bannerT>0)bannerT-=dt;
+      const into=score-STAGES[st].at,span=(STAGES[st+1]?STAGES[st+1].at:STAGES[st].at+3000)-STAGES[st].at;
+      speed=6.2+st*1.3+Math.min(1,into/span)*1.1+(st===4?Math.min(5,into/3000):0);
+      score+=speed*dt*0.1;
+      // player
+      const g=0.9;
+      p.vy+=g*dt;p.y+=p.vy*dt;
+      if(p.y>=GY){p.y=GY;p.vy=0;p.jumps=0}
+      const dk=false;
+      const box=dk?{x:p.x+2,y:GY-26,w:44,h:24}:{x:p.x+4,y:p.y-p.h+4,w:p.w-8,h:p.h-6};
+      // obstacles
+      nextGap-=dt;if(nextGap<=0)spawn(st);
+      for(const o of obs){o.x-=speed*dt;if(o.ph!==undefined)o.ph+=0.15*dt}
+      obs=obs.filter(o=>o.x+o.w>-20);
+      for(const o of obs){const hb={x:o.x+3,y:o.y+3,w:o.w-6,h:o.h-5};if(hit(box,hb)){over();break}}
+      stat.textContent=Math.floor(score).toLocaleString('en-US');
+    }
+    for(const s of stars){s.x-=s.v*(state==='run'?speed*.25:0.3)*dt;if(s.x<0)s.x+=W}
+    parts.forEach(q=>{q.x+=q.vx*dt;q.y+=q.vy*dt;q.l-=dt});parts=parts.filter(q=>q.l>0);
+    if(shake>0)shake-=dt;
+    draw();
+    requestAnimationFrame(loop);
+  }
+  function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+  function draw(){
+    const st=curStage(),ac=STAGES[st].c;
+    ctx.save();
+    if(shake>0)ctx.translate((Math.random()-.5)*shake*.6,(Math.random()-.5)*shake*.6);
+    const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b0e18');g.addColorStop(1,'#080a10');
+    ctx.fillStyle=g;ctx.fillRect(-10,-10,W+20,H+20);
+    ctx.fillStyle='rgba(255,255,255,.55)';for(const s of stars){ctx.globalAlpha=.25+s.s*.3;ctx.fillRect(s.x,s.y,s.s,s.s)}ctx.globalAlpha=1;
+    // grid floor
+    ctx.strokeStyle='rgba(255,255,255,.05)';ctx.lineWidth=1;
+    const off=(frame*speed)%40;
+    for(let x=-off;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,GY);ctx.lineTo(x-30,H);ctx.stroke()}
+    ctx.strokeStyle=ac;ctx.globalAlpha=.85;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,GY+.5);ctx.lineTo(W,GY+.5);ctx.stroke();ctx.globalAlpha=1;
+    // obstacles
+    for(const o of obs){
+      if(o.t==='bug'||o.t==='bugs'){const n=o.n||1;for(let i=0;i<n;i++)drawBug(o.x+i*36,GY)}
+      else if(o.t==='stack'||o.t==='tall'){
+        rr(o.x,o.y,o.w,o.h,6);ctx.fillStyle='#1b2236';ctx.fill();ctx.strokeStyle='#f97316';ctx.lineWidth=2;ctx.stroke();
+        ctx.fillStyle='#f97316';ctx.font='600 15px "JetBrains Mono",monospace';ctx.textAlign='center';
+        for(let yy=o.y+18;yy<o.y+o.h;yy+=18)ctx.fillText(yy===o.y+18?'{':'}',o.x+o.w/2,yy);
+      } else drawDrone(o);
+    }
+    // particles
+    ctx.fillStyle=ac;parts.forEach(q=>{ctx.globalAlpha=q.l/20;ctx.fillRect(q.x,q.y,3,3)});ctx.globalAlpha=1;
+    drawBot(ac);
+    // banner
+    if(state==='run'&&bannerT>0){
+      ctx.globalAlpha=Math.min(1,bannerT/25);ctx.fillStyle=ac;ctx.textAlign='center';
+      ctx.font='800 '+(W<700?36:30)+'px Sora,sans-serif';ctx.fillText(stageName(st),W/2,96);ctx.globalAlpha=1;
+    }
+    if(state!=='idle'){ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.7)';const fs=W<700?19:14;ctx.font='600 '+fs+'px "JetBrains Mono",monospace';
+      ctx.fillText(stageName(st),W-18,10+fs*1.3);ctx.fillStyle='rgba(255,255,255,.45)';ctx.fillText('HI '+best.toLocaleString('en-US'),W-18,10+fs*2.7)}
+    ctx.restore();
+  }
+  function drawBug(x,gy){
+    const t=frame*.4;
+    ctx.fillStyle='#ef4444';ctx.beginPath();ctx.ellipse(x+15,gy-11,15,10,0,Math.PI,0);ctx.lineTo(x+30,gy-6);ctx.lineTo(x,gy-6);ctx.fill();
+    ctx.fillStyle='#7f1d1d';ctx.fillRect(x+14,gy-21,2,15);
+    ctx.strokeStyle='#fca5a5';ctx.lineWidth=2;
+    for(let i=0;i<3;i++){const lx=x+6+i*9,k=Math.sin(t+i)*2;ctx.beginPath();ctx.moveTo(lx,gy-6);ctx.lineTo(lx-3+k,gy);ctx.stroke()}
+    ctx.fillStyle='#fff';ctx.fillRect(x+4,gy-14,3,3);
+  }
+  function drawDrone(o){
+    const bob=Math.sin(o.ph)*3,y=o.y+bob;
+    ctx.fillStyle='#a78bfa';rr(o.x+6,y+6,o.w-12,o.h-8,6);ctx.fill();
+    ctx.fillStyle='#ddd6fe';ctx.fillRect(o.x+o.w/2-4,y+10,8,5);
+    ctx.strokeStyle='#c4b5fd';ctx.lineWidth=3;const sp=Math.sin(frame*1.2)*8;
+    ctx.beginPath();ctx.moveTo(o.x+8-sp,y+3);ctx.lineTo(o.x+8+sp,y+3);ctx.moveTo(o.x+o.w-8-sp,y+3);ctx.lineTo(o.x+o.w-8+sp,y+3);ctx.stroke();
+  }
+  function drawBot(ac){
+    const dk=false;
+    const x=p.x,y=p.y;
+    if(dk){
+      rr(x,y-26,46,22,8);ctx.fillStyle=ac;ctx.fill();
+      ctx.fillStyle='#0b0e18';rr(x+26,y-21,16,8,4);ctx.fill();ctx.fillStyle='#e0f2fe';ctx.fillRect(x+34,y-19,4,4);
+      ctx.fillStyle='#cbd5e1';ctx.fillRect(x+6,y-4,8,4);ctx.fillRect(x+30,y-4,8,4);return;
+    }
+    const run=state==='run'&&y>=GY,leg=run?Math.sin(frame*.55)*5:0;
+    ctx.fillStyle='#cbd5e1';ctx.fillRect(x+8,y-12+Math.max(0,leg),6,12-Math.max(0,leg));ctx.fillRect(x+20,y-12+Math.max(0,-leg),6,12-Math.max(0,-leg));
+    rr(x+2,y-40,30,30,8);ctx.fillStyle=ac;ctx.fill();
+    ctx.fillStyle='#0b0e18';rr(x+12,y-33,18,10,4);ctx.fill();
+    ctx.fillStyle=state==='over'?'#ef4444':'#e0f2fe';ctx.fillRect(x+21,y-31,5,5);
+    ctx.strokeStyle='#cbd5e1';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+17,y-40);ctx.lineTo(x+17,y-47);ctx.stroke();
+    ctx.fillStyle=ac;ctx.beginPath();ctx.arc(x+17,y-48,3,0,7);ctx.fill();
+  }
+  // input
+  const typing=e=>e.target.closest&&e.target.closest('input,textarea,select');
+  document.addEventListener('keydown',e=>{
+    if(typing(e))return;
+    const k=e.code;
+    const active=state==='run'||document.activeElement===cv;
+    if(k==='Space'&&(active||(inView&&state==='idle'))){e.preventDefault();if(!e.repeat)jump()}
+  });
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+  $('gplay').addEventListener('click',start);
+  $('gagain').addEventListener('click',start);
+  const tj=$('tjump');
+  tj.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{inView=es[0].isIntersecting;if(!inView&&state==='run'){/* keep running */}}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')over()});
+  const FAKE=24860;
+  function updHS(){if(best>FAKE){$('hsval').textContent=best.toLocaleString('en-US');$('hsname').textContent=T('You')+' 🎉'}}
+  updHS();
+  window.redrawGame=()=>{draw();updHS()};
+  (document.fonts&&document.fonts.ready||Promise.resolve()).then(draw);draw();
+}
+
+{
+  const f=document.getElementById('nlform'),b=document.getElementById('nlbtn'),m=document.getElementById('nlmsg'),inp=document.getElementById('nlemail');
+  const show=(c,t)=>{m.className='formmsg '+c;m.textContent=t};
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(f.elements['_honey'].value)return;
+    const email=inp.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){show('err',T('Please enter a valid email address.'));inp.focus();return}
+    b.disabled=true;const old=b.textContent;b.textContent=T('Subscribing…');
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/gabrielilikidis@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({email,type:'Newsletter subscription',language:LANG==='el'?'Greek':'English',_subject:'New newsletter subscriber: '+email,_template:'table'})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok||String(j.success)==='false')throw new Error('x');
+      f.reset();show('ok',T('You’re in! I’ll let you know when something new launches.'));
+    }catch(err){show('err',T('Sorry, something went wrong. Please try again later.'))}
+    finally{b.disabled=false;b.textContent=T('Subscribe')}
+  });
+}
+</script>
 </body>
 </html>
