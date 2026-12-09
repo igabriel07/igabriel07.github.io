@@ -733,7 +733,7 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
       </form>
     </div>
     <p class="beat rv">Before you go — can you beat the high score?</p>
-    <div class="hs rv" id="hs"><span class="hs-ico">🏆</span><span><span class="hs-l">High score</span> <b id="hsval">48,750</b> <span class="hs-by">by</span> <b class="hs-n" id="hsname">JamesR</b></span></div>
+    <div class="hs rv" id="hs"><span class="hs-ico">🏆</span><span><span class="hs-l">High score</span> <b id="hsval">62,350</b> <span class="hs-by">by</span> <b class="hs-n" id="hsname">JamesR</b></span></div>
     <div class="arcade rv">
       <div class="xmas" id="xmas"><div class="lights" aria-hidden="true"></div>
       <div class="gwin">
@@ -994,7 +994,7 @@ const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
       combo=Math.min(3,combo+1);perfects++;bestCombo=Math.max(bestCombo,combo);
       const base=ramp?500:250,pts=base*combo;score+=pts;
       say(T('PERFECT BACKFLIP!')+' +'+fmt(pts)+(combo>1?'  ×'+combo:''),GOLD,ramp?24:22);
-      shake=4;puff(14,GOLD);slow=SLOW;flash=.5;for(let i=0;i<26;i++)parts.push({x:p.x+16,y:p.y-14,vx:rnd(-5,5),vy:rnd(-5,1),l:rnd(22,40),c:Math.random()<.6?GOLD:'#fff7cc',s:rnd(1.5,3.5)});
+      shake=4;puff(14,GOLD);if(combo===3){slow=SLOW;flash=.5;for(let i=0;i<26;i++)parts.push({x:p.x+16,y:p.y-14,vx:rnd(-5,5),vy:rnd(-5,1),l:rnd(22,40),c:Math.random()<.6?GOLD:'#fff7cc',s:rnd(1.5,3.5)})}
     } else if(combo>0){
       if(combo>1)say(T('Combo lost'),'#94a3b8',16);
       combo=0;
@@ -1307,7 +1307,7 @@ const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
   $('tjump').addEventListener('pointerdown',e=>{e.preventDefault();jump()});
   if('IntersectionObserver' in window)new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe(cv);
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='run')over()});
-  const FAKE=48750;
+  const FAKE=62350;
   function updHS(){if(best>FAKE){$('hsval').textContent=best.toLocaleString('en-US');$('hsname').textContent=T('You')+' 🎉'}}
   updHS();
   window.redrawGame=()=>{draw();updHS()};
