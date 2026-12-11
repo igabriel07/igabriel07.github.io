@@ -471,13 +471,17 @@ section.s.page{padding-bottom:calc(clamp(40px,6vw,80px) + 48px)}
   .hero.page .cta{display:none}
   .hero.page .pnext{bottom:84px}
 }
-/* same grid as the profile, tinted per page */
+/* same grid on every page, tinted per page; JS cuts it away behind text & cards */
 .page::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
   background-image:linear-gradient(var(--gc) 1px,transparent 1px),linear-gradient(90deg,var(--gc) 1px,transparent 1px);background-size:56px 56px;
-  mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 30%,transparent 78%);opacity:.6}
+  -webkit-mask-image:var(--gmask,linear-gradient(transparent,transparent)),radial-gradient(ellipse 110% 85% at 50% 0%,#000 35%,transparent 85%);
+  mask-image:var(--gmask,linear-gradient(transparent,transparent)),radial-gradient(ellipse 110% 85% at 50% 0%,#000 35%,transparent 85%);
+  -webkit-mask-size:100% 100%,100% 100%;mask-size:100% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect;opacity:.6}
 .page>*:not(.pnext):not(.snowfx){position:relative;z-index:1}
 .pnext{z-index:2}
-#profile::before{display:none}
+.bgfx::before{display:none}
+#profile{--gc:var(--line)}
 #pg-work{--gc:color-mix(in srgb,var(--acc) 22%,transparent)}
 #pg-cv{--gc:color-mix(in srgb,#a78bfa 22%,transparent)}
 #news{--gc:color-mix(in srgb,var(--acc2) 20%,transparent)}
@@ -1515,6 +1519,26 @@ const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
         const toNext=curTall?showNext>(vh-h)*.5:showNext>showCur;
         scrollBy({top:toNext?b-h:b-vh,behavior:'smooth'});lockTo=performance.now()+500;break}}};
   addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd);clearTimeout(st);st=setTimeout(settle,160)},{passive:true});upd();
+  // grid mask: the grid shows only in empty space, never behind text, buttons, images or cards
+  const BOX='.card,.fl,.gwin,.xmas,.soon,form,.portrait,img,input,textarea,select,button,.btn,.tag,.badge,.reveal,.hs,.pnext,.tl';
+  const isText=el=>[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
+  const masks=()=>{pages.forEach(pg=>{const R=pg.getBoundingClientRect();if(!R.width)return;const S=.25,c=document.createElement('canvas');
+    c.width=Math.ceil(R.width*S);c.height=Math.ceil(R.height*S);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+    x.globalCompositeOperation='destination-out';x.shadowColor='#000';x.shadowBlur=10;
+    const cut=r=>{if(!r.width||!r.height)return;const p=16;x.fillRect((r.left-R.left-p)*S,(r.top-R.top-p)*S,(r.width+2*p)*S,(r.height+2*p)*S)};
+    pg.querySelectorAll('*').forEach(el=>{if(el.matches('canvas.snowfx,svg *,.pnext *'))return;
+      const box=el.matches(BOX);if(!box&&!isText(el))return;
+      const up=el.parentElement.closest(BOX);if(up&&pg.contains(up))return;
+      if(getComputedStyle(el).display==='none')return;
+      if(box)cut(el.getBoundingClientRect());else for(const r of el.getClientRects())cut(r)});
+    pg.style.setProperty('--gmask','url('+c.toDataURL()+')')})};
+  let mt=0;const remask=(d=200)=>{clearTimeout(mt);mt=setTimeout(masks,d)};
+  addEventListener('resize',()=>remask(250));addEventListener('load',()=>remask(50));
+  if(document.fonts)document.fonts.ready.then(()=>remask(50));
+  new MutationObserver(()=>remask(120)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.addEventListener('click',e=>{if(e.target.closest('#flbtn,.seg,button'))remask(700)});
+  document.addEventListener('transitionend',e=>{if(e.target.classList&&e.target.classList.contains('rv'))remask(150)});
+  remask(600);
   // desktop: the mouse wheel turns pages; long pages scroll normally until their end
   const fine=matchMedia('(pointer:fine)');let lockTo=0,holdTo=0,lastW=0;
   const H=()=>nv.offsetHeight;
