@@ -23,7 +23,7 @@
 }
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--navh,68px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ::selection{background:color-mix(in srgb,var(--pink) 45%,transparent);color:#fff}
@@ -108,6 +108,8 @@ nav.top .navrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1
 .grad{background:linear-gradient(100deg,var(--ink) 15%,var(--acc) 50%,#22d3ee 78%,var(--pink) 115%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin:0}
 .lead strong{color:var(--ink);font-weight:600}
+.lead a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px;transition:color .2s}.lead a:hover{color:var(--acc)}
+html[lang="el"] .only-en,html:not([lang="el"]) .only-el{display:none}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .contact{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;color:var(--mute);font-size:15px}
 .contact a,.contact span{display:inline-flex;align-items:center;gap:8px}
@@ -206,6 +208,8 @@ footer{padding:32px 0 110px;color:var(--dim);font-size:14px;text-align:center}
 .svc .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .svc .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);margin-bottom:14px}
 .svc .ico svg{width:21px;height:21px}
+.svc-link{color:var(--acc);font-weight:600;white-space:nowrap;text-decoration:none}.svc-link:hover{text-decoration:underline}
+#proj-pv{scroll-margin-top:110px}
 .svc h3{font-size:17px;margin-bottom:6px}
 .svc p{margin:0;color:var(--mute);font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin:26px 0 0;padding:0;list-style:none;counter-reset:st}
@@ -432,6 +436,49 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
   background:color-mix(in srgb,var(--bg2) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line2);box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .bar .btn{flex:1;white-space:nowrap}
 @media(max-width:760px){.bar{display:flex}}
+/* ---- full-screen pages ---- */
+@media (pointer:coarse){html{scroll-snap-type:y proximity}}
+.page{min-height:calc(100svh - var(--navh,68px));scroll-snap-align:start;position:relative}
+.hero.page{display:flex;align-items:center}
+.hero.page>.wrap{width:100%}
+.page.center{display:flex;flex-direction:column;justify-content:center}
+.page+.page,.page+section.page{border-top:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}
+#play footer{padding:28px 0 18px}
+section#play.page{padding-bottom:8px}
+@media(max-width:760px){section#play.page{padding-bottom:96px}}
+/* page tints — each page gets its own soft shade of the site palette */
+#pg-work{background:radial-gradient(ellipse 70% 45% at 100% 0%,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(ellipse 60% 40% at 0% 100%,color-mix(in srgb,var(--acc2) 7%,transparent),transparent 70%),color-mix(in srgb,var(--acc) 5%,var(--bg))}
+#pg-cv{background:radial-gradient(ellipse 65% 30% at 0% 0%,color-mix(in srgb,#a78bfa 12%,transparent),transparent 70%),radial-gradient(ellipse 60% 25% at 100% 60%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 70%),color-mix(in srgb,#a78bfa 5%,var(--bg))}
+#news{background:radial-gradient(ellipse 60% 60% at 50% 0%,color-mix(in srgb,var(--acc2) 12%,transparent),transparent 70%),radial-gradient(ellipse 50% 50% at 100% 100%,color-mix(in srgb,var(--ok) 6%,transparent),transparent 70%),color-mix(in srgb,var(--acc2) 4%,var(--bg))}
+#play{background:radial-gradient(ellipse 70% 50% at 50% 100%,color-mix(in srgb,var(--pink) 10%,transparent),transparent 70%),radial-gradient(ellipse 60% 50% at 50% 0%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 70%),color-mix(in srgb,#1e3a8a 14%,var(--bg))}
+.page{padding-bottom:64px}
+section.s.page{padding-bottom:calc(clamp(40px,6vw,80px) + 48px)}
+.pnext{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;font:500 12.5px Inter,sans-serif;letter-spacing:.02em;color:var(--dim);text-decoration:none;white-space:nowrap;padding:6px 12px;border-radius:999px;transition:color .2s,background .2s;z-index:2}
+.pnext span{text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.pnext b{font-weight:600;color:var(--mute)}
+.pnext svg{width:14px;height:14px;animation:pbob 1.8s ease-in-out infinite}
+.pnext:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}.pnext:hover b{color:var(--ink)}
+@keyframes pbob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@media(max-width:760px){.page,section.s.page{padding-bottom:132px}.pnext{bottom:88px}}
+@media(max-width:760px){
+  .hero.page{padding-top:14px;padding-bottom:122px}
+  .hero.page .wrap{display:block;position:relative}
+  .hero.page .portrait{position:absolute;left:max(4vw,18px);top:var(--pt,46px);width:84px;margin:0}
+  .hero.page .portrait img{border-radius:22px}.hero.page .portrait::before{border-radius:24px}
+  .hero.page h1{font-size:38px;line-height:1.04;margin:12px 0 10px;padding-left:102px;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+  .hero.page h1 .grad{display:block}
+  .hero.page .lead{font-size:14.5px;line-height:1.5}
+  .hero.page .cta{display:none}
+  .hero.page .pnext{bottom:84px}
+}
+.pdots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pdots a{position:relative;display:block;width:10px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--ink) 28%,transparent);transition:height .3s,background .3s}
+.pdots a:hover{background:color-mix(in srgb,var(--ink) 60%,transparent)}
+.pdots a.on{height:28px;background:var(--acc)}
+.pdots a::after{content:attr(aria-label);position:absolute;right:22px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.pdots a:hover::after{opacity:1;transform:translate(0,-50%)}
+@media(max-width:900px){.pdots{display:none}}
+
 
 /* reveal */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
@@ -461,12 +508,16 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
   </div>
 </nav>
 
-<header class="hero">
+<nav class="pdots" aria-label="Pages">
+  <a href="#profile" aria-label="Profile"></a><a href="#pg-work" aria-label="Freelance & contact"></a><a href="#pg-cv" aria-label="CV"></a><a href="#news" aria-label="Coming soon"></a><a href="#play" aria-label="Game"></a>
+</nav>
+<header class="hero page" id="profile">
   <div class="wrap">
     <div class="rv">
       <div class="badges"><a class="badge live" href="#freelance"><b></b>Available for freelance projects</a></div>
       <h1>Gavriil <span class="grad">Ilikidis</span></h1>
-      <p class="lead"><strong>Software Engineer · Backend &amp; Data.</strong> I build REST APIs with Java/Spring Boot and data pipelines in Python, and ship them with Docker. On the data side, I’ve cleansed and enriched large-scale CRM datasets, designed MySQL and PostgreSQL databases with triggers and stored procedures, and built web scraping pipelines — plus a YOLOv8 computer-vision system that analyses drone imagery.</p>
+      <p class="lead only-en"><strong>Software Engineer · Backend &amp; Data.</strong> I’m a graduate of the <a href="https://www.iee.ihu.gr/" target="_blank" rel="noopener">Department of Information Technology Engineering</a> at the International Hellenic University in Sindos, Thessaloniki (formerly Alexander TEI of Thessaloniki). My main experience is in Java &amp; Spring, Python, databases such as MySQL and PostgreSQL, Docker and many more technologies — gained through personal and professional <a href="#projects">projects</a>, my studies, my work as a Data Steward at Veeva Systems, the global leader in cloud software for the life sciences industry, and my internship as a Software Developer / QA at FoodTec Solutions, a provider of point-of-sale (POS) software for the restaurant industry.</p>
+      <p class="lead only-el"><strong>Software Engineer · Backend &amp; Data.</strong> Απόφοιτος του <a href="https://www.iee.ihu.gr/" target="_blank" rel="noopener">Τμήματος Μηχανικών Πληροφορικής</a> του Διεθνούς Πανεπιστημίου της Ελλάδος στη Σίνδο Θεσσαλονίκης (πρώην Αλεξάνδρειο ΤΕΙ Θεσσαλονίκης), με κύρια εμπειρία σε Java και Spring, Python, βάσεις δεδομένων όπως MySQL και PostgreSQL, Docker και πολλές ακόμα τεχνολογίες, που αποκτήθηκε μέσα από προσωπικά και επαγγελματικά <a href="#projects">projects</a>, τις σπουδές μου, την εργασία μου ως Data Steward στη Veeva Systems, παγκόσμιο ηγέτη στο λογισμικό cloud για τη φαρμακευτική βιομηχανία, καθώς και την πρακτική μου άσκηση ως Software Developer / QA στη FoodTec Solutions, εταιρεία λογισμικού POS για την εστίαση.</p>
       <div class="cta">
         <a class="btn primary" href="Gavriil_Ilikidis_CV.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download CV</a>
@@ -485,29 +536,32 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
       <img src="photo.jpg?v=2" alt="Gavriil Ilikidis" width="340" height="340">
     </div>
   </div>
+
+  <a class="pnext" href="#pg-work"><span>Next</span><b>Freelance &amp; contact</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
 </header>
 
+<div class="page" id="pg-work">
 <section class="s" id="freelance">
   <div class="wrap">
     <div class="fl rv">
-      <div class="head"><div><span class="k">// freelance</span><h2>Have an idea? I’ll build the software for it.</h2>
-        <p>I take on freelance projects of any kind — web and desktop apps, websites, automations, data tools and integrations. Whatever software you need, from a small script to a complete system, I can design, build and deliver it.</p></div>
+      <div class="head"><div><span class="k">// freelance</span><h2>Custom software, built around your business.</h2>
+        <p>I build software of every kind — mobile, web and desktop apps, websites, automations, data tools and integrations. Whatever you need, from a small script to a complete system, I can design, build and deliver it.</p></div>
         <a class="btn primary" href="#contact">Get a free quote</a></div>
       <div class="who"><span>For individuals</span><span>For small businesses</span><span>For companies</span></div>
       <button class="more" type="button" aria-expanded="false" aria-controls="flmore" id="flbtn">
-        <span class="more-txt"><b>See what I can build for you</b><small>8 services · how we work together</small></span>
+        <span class="more-txt"><b>See what I can do for you</b><small>8 services · how we work together</small></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
       <div class="collapse" id="flmore"><div class="collapse-in">
       <div class="svc">
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div><h3>Custom software</h3><p>Any idea turned into working software — tailored to how you or your business actually works.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Web apps &amp; websites</h3><p>Modern websites, booking or ordering systems, dashboards and admin panels that work great on mobile.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div><h3>Mobile &amp; web apps, websites</h3><p>Mobile apps, modern websites, booking or ordering systems, dashboards and admin panels that work great on any device.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div><h3>Automation</h3><p>Turn repetitive manual work into automatic flows: Excel/CSV, files, emails, scheduled jobs and PDF reports.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M2 8h20"/><path d="M6 5.5h.01M9 5.5h.01"/></svg></div><h3>Desktop apps &amp; tools</h3><p>Programs and internal tools for your team — inventory, invoicing helpers, file processors and more.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/><path d="M7 12h10"/></svg></div><h3>APIs &amp; integrations</h3><p>Connect the tools you already use and make them talk to each other; robust backend services.</p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Data &amp; databases</h3><p>Database design, migrations, cleanup of messy data and reports that answer your questions.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="M5 2.5l.6 1.4L7 4.5l-1.4.6L5 6.5l-.6-1.4L3 4.5l1.4-.6z"/></svg></div><h3>AI &amp; machine learning</h3><p>AI-powered projects: chatbots and smart assistants, automatic processing of documents and text, predictions from your data, plus image analysis and object detection. <a class="svc-link" href="#proj-pv">See an example →</a></p></div>
         <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Web scraping</h3><p>Collect prices, listings or public data from websites automatically, delivered clean in Excel or a database.</p></div>
-        <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>AI &amp; computer vision</h3><p>Image analysis and object detection with YOLOv8 — like the drone-imagery fault detection system I delivered.</p></div>
       </div>
       <ol class="steps">
         <li><span><b>Tell me what you need</b>Fill in the form below — a few lines are enough.</span></li>
@@ -519,9 +573,52 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
   </div>
 </section>
 
+<section class="s" id="contact">
+  <div class="wrap contactgrid">
+    <div class="side rv">
+      <span class="k">// contact</span>
+      <h2 style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:14px">Let’s talk about your project.</h2>
+      <p>Freelance project, job opportunity or just a question — send me a message and I’ll get back to you, usually within 24 hours.</p>
+      <div class="side-ct">
+      <button type="button" class="reveal" data-kind="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Show email</span></button>
+      <button type="button" class="reveal" data-kind="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Show phone</span></button>
+      </div>
+    </div>
+    <form class="card rv" id="cform" novalidate>
+      <div class="f"><label>I am</label>
+        <div class="seg">
+          <label><input type="radio" name="client_type" value="Individual" checked><span>An individual</span></label>
+          <label><input type="radio" name="client_type" value="Business / Company"><span>A business</span></label>
+          <label><input type="radio" name="client_type" value="Recruiter"><span>A recruiter</span></label>
+        </div></div>
+      <div class="row2">
+        <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="row2">
+        <div class="f"><label for="ph">Phone <i>(optional)</i></label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="sv">What do you need?</label>
+          <select id="sv" name="service">
+            <option>Custom software / app</option><option>Website / web app</option><option>Process automation</option><option>Web scraping / data collection</option><option>API / integration</option>
+            <option>Database / data cleanup</option><option>Computer vision</option><option>Desktop app / internal tool</option>
+            <option>Job opportunity</option><option>Something else</option>
+          </select></div>
+      </div>
+      <div class="f"><label for="ms">Message</label><textarea id="ms" name="message" required placeholder="Briefly describe what you’d like to automate or build…"></textarea></div>
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="formmsg" id="fmsg" role="status"></div>
+      <button class="btn primary" type="submit" id="fbtn">Send message</button>
+      <p class="note">Your details are used only to reply to you.</p>
+    </form>
+  </div>
+</section>
+  <a class="pnext" href="#pg-cv"><span>Next</span><b>Experience &amp; projects</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+</div>
+
+<div class="page" id="pg-cv">
 <section class="s" id="experience">
   <div class="wrap">
-    <div class="head rv"><div><span class="k">// experience</span><h2>Where I’ve worked</h2></div></div>
+    <div class="head rv"><div><span class="k">// experience</span><h2>Work experience</h2></div></div>
     <div class="tl">
       <article class="card job rv">
         <div class="top"><h3>Data Steward</h3><span class="when">Nov 2025 – Jul 2026</span></div>
@@ -556,10 +653,10 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
 
 <section class="s" id="projects">
   <div class="wrap">
-    <div class="head rv"><div><span class="k">// projects</span><h2>Things I’ve built</h2></div>
+    <div class="head rv"><div><span class="k">// projects</span><h2>Selected projects</h2></div>
       <a class="btn" href="https://github.com/igabriel07" target="_blank" rel="noopener">All repos on GitHub →</a></div>
     <div class="grid2">
-      <a class="card proj rv" href="https://github.com/igabriel07/pv-thermal-inspection" target="_blank" rel="noopener">
+      <a class="card proj rv" id="proj-pv" href="https://github.com/igabriel07/pv-thermal-inspection" target="_blank" rel="noopener">
         <span class="when">Computer vision</span>
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 0.8v1M7.6 2.6l.7.7M16.4 2.6l-.7.7"/><path d="M4 12h16l2 9H2z"/><path d="M8.5 12 7.5 21M15.5 12l1 9M3 16.5h18"/></svg></div>
         <h3>PV Thermal Inspection</h3>
@@ -629,46 +726,6 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
   </div>
 </section>
 
-<section class="s" id="contact">
-  <div class="wrap contactgrid">
-    <div class="side rv">
-      <span class="k">// contact</span>
-      <h2 style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:14px">Let’s talk about your project.</h2>
-      <p>Freelance project, job opportunity or just a question — send me a message and I’ll get back to you, usually within 24 hours.</p>
-      <div class="side-ct">
-      <button type="button" class="reveal" data-kind="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Show email</span></button>
-      <button type="button" class="reveal" data-kind="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Show phone</span></button>
-      </div>
-    </div>
-    <form class="card rv" id="cform" novalidate>
-      <div class="f"><label>I am</label>
-        <div class="seg">
-          <label><input type="radio" name="client_type" value="Individual" checked><span>An individual</span></label>
-          <label><input type="radio" name="client_type" value="Business / Company"><span>A business</span></label>
-          <label><input type="radio" name="client_type" value="Recruiter"><span>A recruiter</span></label>
-        </div></div>
-      <div class="row2">
-        <div class="f"><label for="nm">Name</label><input id="nm" name="name" autocomplete="name" required></div>
-        <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <div class="row2">
-        <div class="f"><label for="ph">Phone <i>(optional)</i></label><input id="ph" name="phone" type="tel" autocomplete="tel"></div>
-        <div class="f"><label for="sv">What do you need?</label>
-          <select id="sv" name="service">
-            <option>Custom software / app</option><option>Website / web app</option><option>Process automation</option><option>Web scraping / data collection</option><option>API / integration</option>
-            <option>Database / data cleanup</option><option>Computer vision</option><option>Desktop app / internal tool</option>
-            <option>Job opportunity</option><option>Something else</option>
-          </select></div>
-      </div>
-      <div class="f"><label for="ms">Message</label><textarea id="ms" name="message" required placeholder="Briefly describe what you’d like to automate or build…"></textarea></div>
-      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="formmsg" id="fmsg" role="status"></div>
-      <button class="btn primary" type="submit" id="fbtn">Send message</button>
-      <p class="note">Your details are used only to reply to you.</p>
-    </form>
-  </div>
-</section>
-
 <section class="s" id="hobbies">
   <div class="wrap">
     <div class="head rv"><div><span class="k">// off the keyboard</span><h2>Hobbies</h2></div></div>
@@ -706,9 +763,10 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
     </div>
   </div>
 </section>
+  <a class="pnext" href="#news"><span>Next</span><b>Coming soon</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+</div>
 
-<section class="s" id="play">
-  <canvas class="snowfx" aria-hidden="true"></canvas>
+<section class="s page center" id="news">
   <div class="wrap">
     <div class="thanks rv">
       <span class="k">// thanks</span>
@@ -732,6 +790,13 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
         <p class="note">You can unsubscribe anytime — just reply to any email.</p>
       </form>
     </div>
+  </div>
+  <a class="pnext" href="#play"><span>Next</span><b>Snow Rider game</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg></a>
+</section>
+
+<section class="s page center" id="play">
+  <canvas class="snowfx" aria-hidden="true"></canvas>
+  <div class="wrap">
     <p class="beat rv">Before you go — can you beat the high score?</p>
     <div class="hs rv" id="hs"><span class="hs-ico">🏆</span><span><span class="hs-l">High score</span> <b id="hsval">62,350</b> <span class="hs-by">by</span> <b class="hs-n" id="hsname">JamesR</b></span></div>
     <div class="arcade rv">
@@ -763,6 +828,7 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
       </div>
     </div>
   </div>
+  <footer>© 2026 Gavriil Ilikidis · Thessaloniki</footer>
 </section>
 
 <div class="cvm" id="cvm" hidden>
@@ -786,7 +852,7 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
   </div>
 </div>
 
-<footer>© 2026 Gavriil Ilikidis · Thessaloniki</footer>
+
 
 <div class="bar" role="navigation" aria-label="Quick actions">
   <a class="btn primary" href="Gavriil_Ilikidis_CV.pdf" download>
@@ -802,7 +868,7 @@ form .btn[disabled]{opacity:.6;pointer-events:none}
 <script>
 const gc=(path,title)=>{try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title:title||path,event:true})}catch(e){}};
 const W3F_KEY='db285c8a-5486-4b62-8f27-dc5b2fc32ac4';
-const EL={"Combo lost": "Το combo χάθηκε", "Computer vision": "Computer vision", "Backend": "Backend", "Data": "Δεδομένα", "Full-stack": "Full-stack", "Detects faults in solar panels from drone thermal images with YOLOv8 — with a web app to review detections, edit labels and generate PDF reports.": "Εντοπίζει βλάβες σε φωτοβολταϊκά από θερμικές εικόνες drone με YOLOv8 — με web εφαρμογή για έλεγχο των ανιχνεύσεων, διόρθωση ετικετών και δημιουργία αναφορών PDF.", "Online store for e-books and video courses — buy single titles or get unlimited access with a monthly subscription.": "Online κατάστημα για e-books και video μαθήματα — αγορά μεμονωμένων τίτλων ή απεριόριστη πρόσβαση με μηνιαία συνδρομή.", "No thanks, just download": "Όχι, ευχαριστώ, απλώς κατέβασέ το", "Download my CV": "Λήψη βιογραφικού", "Leave your email and the download starts right away.": "Άφησε το email σου και η λήψη ξεκινάει αμέσως.", "Your email": "Το email σου", "you@company.com": "onoma@etaireia.gr", "✓ Thanks! Your download has started.": "✓ Ευχαριστώ! Η λήψη ξεκίνησε.", "Didn’t start?": "Δεν ξεκίνησε;", "Download it here": "Κατέβασέ το εδώ", "Close": "Κλείσιμο", "Show email": "Εμφάνιση email", "Show phone": "Εμφάνιση τηλεφώνου", "Copy": "Αντιγραφή", "Copied!": "Αντιγράφηκε!", "Tap twice for a higher jump with a backflip — land it clean for bonus points": "Πάτα δύο φορές για ψηλότερο άλμα με backflip — προσγειώσου σωστά για bonus πόντους", "Snow Rider game": "Παιχνίδι Snow Rider", "Jump over obstacles, grind the rails, fly off the ramps and collect stars ⭐ and gifts 🎁. Press again in the air for a backflip — a perfect landing gives bonus points.": "Πήδα πάνω από τα εμπόδια, κάνε grind στα κάγκελα, πέτα από τις ράμπες και μάζεψε αστέρια ⭐ και δώρα 🎁. Πάτα ξανά στον αέρα για backflip — η τέλεια προσγείωση δίνει bonus πόντους.", "Jump · press again in the air for a higher jump with a backflip — land it clean for bonus points": "Άλμα · πάτα ξανά στον αέρα για ψηλότερο άλμα με backflip — προσγειώσου σωστά για bonus πόντους", "Green Run": "Πράσινη πίστα", "Blue Run": "Μπλε πίστα", "Red Run": "Κόκκινη πίστα", "Black Run": "Μαύρη πίστα", "Sketchy!": "Παραλίγο!", "PERFECT BACKFLIP!": "ΤΕΛΕΙΟ BACKFLIP!", "AIR!": "ΠΤΗΣΗ!", "Combo": "Combo", "Perfect backflips": "Τέλεια backflips", "Best combo": "Καλύτερο combo", "Programming Languages": "Γλώσσες προγραμματισμού", "Data & Databases": "Δεδομένα & βάσεις δεδομένων", "Backend & Integration": "Backend & διασυνδέσεις", "Computer Vision & Automation": "Computer vision & αυτοματοποίηση", "DevOps & Tools": "DevOps & εργαλεία", "Systems & Networking": "Συστήματα & δίκτυα", "Networking": "Δίκτυα", "Get a quote": "Ζήτα προσφορά", "Gaming": "Gaming", "Team-based tactical games": "Ομαδικά παιχνίδια τακτικής", "Favourites": "Αγαπημένα", "Teamwork, communication & quick decisions": "Ομαδικότητα, επικοινωνία & γρήγορες αποφάσεις", "Strategy, positioning & staying calm under pressure": "Στρατηγική, τοποθέτηση & ψυχραιμία υπό πίεση", "High score": "Ρεκόρ", "by": "από", "You": "Εσύ", "Coming soon": "Έρχεται σύντομα", "New apps, games & tools are on the way.": "Νέες εφαρμογές, παιχνίδια & εργαλεία έρχονται.", "I’m building new side projects in my free time. Subscribe and be the first to know when something launches — no spam, just the occasional update.": "Φτιάχνω νέα projects στον ελεύθερο χρόνο μου. Γράψου και μάθε πρώτος όταν κυκλοφορήσει κάτι καινούριο — χωρίς spam, μόνο μια ενημέρωση πού και πού.", "📱 Apps": "📱 Εφαρμογές", "🎮 Games": "🎮 Παιχνίδια", "🛠️ Tools": "🛠️ Εργαλεία", "🌐 Open source": "🌐 Open source", "Get updates by email": "Λάβε ενημερώσεις στο email σου", "Subscribe": "Εγγραφή", "Subscribing…": "Εγγραφή…", "You can unsubscribe anytime — just reply to any email.": "Μπορείς να διαγραφείς όποτε θέλεις — απλώς απάντησε σε οποιοδήποτε email.", "You’re in! I’ll let you know when something new launches.": "Έγινε! Θα σε ενημερώσω όταν κυκλοφορήσει κάτι νέο.", "Sorry, something went wrong. Please try again later.": "Κάτι πήγε στραβά. Δοκίμασε ξανά αργότερα.", "you@example.com": "onoma@email.com", "// thanks": "// ευχαριστώ", "Thanks for visiting my site!": "Ευχαριστώ για την επίσκεψη!", "Before you go — can you beat the high score?": "Πριν φύγεις — μπορείς να σπάσεις το ρεκόρ;", "Jump over the bugs and drones — but watch out for the high ones. Every stage gets faster.": "Πήδα πάνω από τα bugs και τα drones — αλλά πρόσεχε τα ψηλά. Κάθε επίπεδο γίνεται πιο γρήγορο.", "Click": "Κλικ", "Jump · press twice for a double jump": "Άλμα · πάτα δύο φορές για διπλό άλμα", "Play": "Παίξε", "Game over": "Game over", "Your username": "Το username σου", "Save": "Αποθήκευση", "Play again": "Ξαναπαίξε", "Jump": "Άλμα", "Duck": "Σκύψε", "Jump (twice for double jump)": "Άλμα (δύο φορές για διπλό άλμα)", "🏆 Leaderboard": "🏆 Κατάταξη", "Top 10 on this device": "Top 10 σε αυτή τη συσκευή", "Your best": "Το ρεκόρ σου", "Leaderboard": "Κατάταξη", "Bug Runner game": "Παιχνίδι Bug Runner", "Stage": "Επίπεδο", "You reached": "Έφτασες στο", "new personal best!": "νέο προσωπικό ρεκόρ!", "Saved! You are": "Αποθηκεύτηκε! Είσαι", "on the leaderboard.": "στην κατάταξη.", "Saved! Keep playing to reach the top 10.": "Αποθηκεύτηκε! Συνέχισε να παίζεις για να μπεις στο top 10.", "Menu": "Μενού", "Gavriil Ilikidis": "Γαβριήλ Ηλικίδης", "Gavriil": "Γαβριήλ", "Ilikidis": "Ηλικίδης", "Freelance": "Freelance", "Experience": "Εμπειρία", "Projects": "Projects", "Skills": "Δεξιότητες", "Education": "Σπουδές", "Hobbies": "Hobbies", "Available for freelance projects": "Διαθέσιμος για freelance projects", "Thessaloniki, Greece": "Θεσσαλονίκη", "Software Engineer · Backend & Data.": "Software Engineer · Backend & Data.", "I build REST APIs with Java/Spring Boot and data pipelines in Python, and ship them with Docker. On the data side, I’ve cleansed and enriched large-scale CRM datasets, designed MySQL and PostgreSQL databases with triggers and stored procedures, and built web scraping pipelines — plus a YOLOv8 computer-vision system that analyses drone imagery.": "Αναπτύσσω REST APIs με Java/Spring Boot και data pipelines σε Python, και τα κάνω deploy με Docker. Στα δεδομένα, έχω καθαρίσει και εμπλουτίσει μεγάλα σύνολα δεδομένων CRM, έχω σχεδιάσει βάσεις MySQL και PostgreSQL με triggers και stored procedures και έχω φτιάξει pipelines web scraping — καθώς και ένα σύστημα computer vision με YOLOv8 που αναλύει εικόνες drone.", "Download CV": "Λήψη βιογραφικού", "// freelance": "// freelance", "Have an idea? I’ll build the software for it.": "Έχεις μια ιδέα; Φτιάχνω το software που χρειάζεσαι.", "I take on freelance projects of any kind — web and desktop apps, websites, automations, data tools and integrations. Whatever software you need, from a small script to a complete system, I can design, build and deliver it.": "Αναλαμβάνω freelance projects κάθε είδους — web και desktop εφαρμογές, ιστοσελίδες, αυτοματοποιήσεις, εργαλεία δεδομένων και διασυνδέσεις συστημάτων. Ό,τι software κι αν χρειάζεσαι, από ένα μικρό script μέχρι ένα ολοκληρωμένο σύστημα, μπορώ να το σχεδιάσω, να το υλοποιήσω και να σου το παραδώσω.", "Get a free quote": "Ζήτα δωρεάν προσφορά", "For individuals": "Για ιδιώτες", "For small businesses": "Για μικρές επιχειρήσεις", "For companies": "Για εταιρείες", "See what I can build for you": "Δες τι μπορώ να φτιάξω για σένα", "Hide services": "Απόκρυψη υπηρεσιών", "8 services · how we work together": "8 υπηρεσίες · πώς συνεργαζόμαστε", "Custom software": "Software κατά παραγγελία", "Any idea turned into working software — tailored to how you or your business actually works.": "Κάθε ιδέα γίνεται λειτουργικό software — προσαρμοσμένο στον τρόπο που δουλεύεις εσύ ή η επιχείρησή σου.", "Web apps & websites": "Web εφαρμογές & ιστοσελίδες", "Modern websites, booking or ordering systems, dashboards and admin panels that work great on mobile.": "Σύγχρονες ιστοσελίδες, συστήματα κρατήσεων ή παραγγελιών, dashboards και πάνελ διαχείρισης που δουλεύουν άψογα και στο κινητό.", "Automation": "Αυτοματοποιήσεις", "Turn repetitive manual work into automatic flows: Excel/CSV, files, emails, scheduled jobs and PDF reports.": "Μετατρέπω τις επαναλαμβανόμενες χειροκίνητες εργασίες σε αυτόματες διαδικασίες: Excel/CSV, αρχεία, emails, προγραμματισμένες εργασίες και αναφορές PDF.", "Desktop apps & tools": "Desktop εφαρμογές & εργαλεία", "Programs and internal tools for your team — inventory, invoicing helpers, file processors and more.": "Προγράμματα και εσωτερικά εργαλεία για την ομάδα σου — αποθήκη, βοηθήματα τιμολόγησης, επεξεργασία αρχείων και πολλά άλλα.", "APIs & integrations": "APIs & διασυνδέσεις", "Connect the tools you already use and make them talk to each other; robust backend services.": "Συνδέω τα εργαλεία που ήδη χρησιμοποιείς ώστε να «μιλάνε» μεταξύ τους· αξιόπιστα backend services.", "Data & databases": "Δεδομένα & βάσεις δεδομένων", "Database design, migrations, cleanup of messy data and reports that answer your questions.": "Σχεδιασμός βάσεων δεδομένων, μεταφορά δεδομένων, καθαρισμός «βρώμικων» δεδομένων και αναφορές που απαντούν στα ερωτήματά σου.", "Web scraping": "Web scraping", "Collect prices, listings or public data from websites automatically, delivered clean in Excel or a database.": "Αυτόματη συλλογή τιμών, αγγελιών ή δημόσιων δεδομένων από ιστοσελίδες, παραδοτέα καθαρά σε Excel ή σε βάση δεδομένων.", "AI & computer vision": "AI & computer vision", "Image analysis and object detection with YOLOv8 — like the drone-imagery fault detection system I delivered.": "Ανάλυση εικόνας και ανίχνευση αντικειμένων με YOLOv8 — όπως το σύστημα εντοπισμού βλαβών από εικόνες drone που παρέδωσα.", "Tell me what you need": "Πες μου τι χρειάζεσαι", "Fill in the form below — a few lines are enough.": "Συμπλήρωσε τη φόρμα παρακάτω — λίγες γραμμές αρκούν.", "Free quote": "Δωρεάν προσφορά", "I reply with a plan, timeline and price.": "Σου απαντώ με πλάνο, χρονοδιάγραμμα και τιμή.", "Build & deliver": "Υλοποίηση & παράδοση", "You get a working solution plus support.": "Παίρνεις μια λύση που δουλεύει, μαζί με υποστήριξη.", "// experience": "// εμπειρία", "Where I’ve worked": "Πού έχω δουλέψει", "Nov 2025 – Jul 2026": "Νοέ 2025 – Ιούλ 2026", "Veeva Systems · Thessaloniki": "Veeva Systems · Θεσσαλονίκη", "Cleansed and enriched large-scale CRM datasets, improving accuracy, consistency and completeness.": "Καθαρισμός και εμπλουτισμός μεγάλων συνόλων δεδομένων CRM, βελτιώνοντας την ακρίβεια, τη συνέπεια και την πληρότητά τους.", "Resolved complex data issues with cross-functional teams, keeping systems reliable for end users.": "Επίλυση σύνθετων προβλημάτων δεδομένων σε συνεργασία με διατμηματικές ομάδες, διατηρώντας τα συστήματα αξιόπιστα για τους τελικούς χρήστες.", "Enforced strict data governance and regulatory standards for customer records.": "Τήρηση αυστηρών προτύπων διακυβέρνησης δεδομένων και κανονιστικών απαιτήσεων στα αρχεία πελατών.", "Software Engineer — Freelance": "Software Engineer — Freelance", "Sep 2025 – Mar 2026": "Σεπ 2025 – Μάρ 2026", "Toposol · Computer Vision System for PV Fault Detection": "Toposol · Σύστημα computer vision για εντοπισμό βλαβών σε φωτοβολταϊκά", "Delivered an end-to-end Python application detecting photovoltaic faults in thermal drone imagery with YOLOv8.": "Παράδοση ολοκληρωμένης εφαρμογής Python που εντοπίζει βλάβες σε φωτοβολταϊκά από θερμικές εικόνες drone με YOLOv8.", "Designed a pipeline that analyses imagery far faster than manual review and auto-generates PDF reports.": "Σχεδιασμός pipeline που αναλύει τις εικόνες πολύ γρηγορότερα από τον χειροκίνητο έλεγχο και παράγει αυτόματα αναφορές PDF.", "Containerized the application and supporting services with Docker.": "Containerization της εφαρμογής και των συνοδευτικών υπηρεσιών με Docker.", "Software Engineering Intern": "Software Engineering Intern", "Apr 2023 – Oct 2023": "Απρ 2023 – Οκτ 2023", "FoodTec Solutions · Thessaloniki": "FoodTec Solutions · Θεσσαλονίκη", "Advanced from QA to Java development, contributing production features across the SDLC.": "Εξέλιξη από το QA στην ανάπτυξη σε Java, με συμμετοχή σε λειτουργίες παραγωγής σε όλο τον κύκλο ανάπτυξης (SDLC).", "Engineered and optimized features in Java-based applications.": "Ανάπτυξη και βελτιστοποίηση λειτουργιών σε εφαρμογές Java.", "Developed automated tests and pre-release validation, reducing regressions.": "Ανάπτυξη αυτοματοποιημένων tests και ελέγχων πριν από κάθε release, μειώνοντας τα regressions.", "// projects": "// projects", "Things I’ve built": "Τι έχω φτιάξει", "All repos on GitHub →": "Όλα τα repos στο GitHub →", "Sep 2026": "Σεπ 2026", "REST API with business rules for stock availability and loans, validation, Swagger docs and 44 automated tests.": "REST API με επιχειρησιακούς κανόνες για διαθεσιμότητα αντιτύπων και δανεισμούς, validation, τεκμηρίωση Swagger και 44 αυτοματοποιημένα tests.", "View repository": "Δες το repository", "May 2025": "Μάι 2025", "Bibliometric Database": "Βιβλιομετρική βάση δεδομένων", "· BSc thesis": "· Πτυχιακή εργασία", "Web scraping pipeline feeding a MySQL database with triggers and stored procedures, exposed through a REST API.": "Pipeline web scraping που τροφοδοτεί βάση MySQL με triggers και stored procedures, διαθέσιμη μέσω REST API.", "// skills": "// δεξιότητες", "Tech stack": "Τεχνολογίες", "Languages": "Γλώσσες προγραμματισμού", "Backend & data": "Backend & δεδομένα", "Testing": "Testing", "DevOps & tools": "DevOps & εργαλεία", "CV & automation": "Computer vision & αυτοματοποίηση", "// education": "// σπουδές", "Education & more": "Σπουδές & άλλα", "Jul 2025": "Ιούλ 2025", "BSc in Information Technology Engineering": "Πτυχίο Μηχανικών Πληροφορικής", "International Hellenic University, Sindos · Thesis on a bibliometric database for Greek CS departments · Peer tutor in programming & databases.": "Διεθνές Πανεπιστήμιο της Ελλάδος, Σίνδος · Πτυχιακή εργασία σε βιβλιομετρική βάση δεδομένων για τα ελληνικά τμήματα Πληροφορικής · Βοηθός διδασκαλίας συμφοιτητών σε προγραμματισμό & βάσεις δεδομένων.", "Additional": "Επιπλέον", "Languages & extras": "Γλώσσες & λοιπά", "Greek (native) · English (professional working proficiency). Military service completed · Driving licence A & B, own car · Volunteer at Kivotos.": "Ελληνικά (μητρική) · Αγγλικά (επαγγελματικό επίπεδο). Εκπληρωμένες στρατιωτικές υποχρεώσεις · Δίπλωμα οδήγησης Α & Β, ιδιόκτητο αυτοκίνητο · Εθελοντής στην Κιβωτό.", "// contact": "// επικοινωνία", "Let’s talk about your project.": "Ας μιλήσουμε για το project σου.", "Freelance project, job opportunity or just a question — send me a message and I’ll get back to you, usually within 24 hours.": "Freelance project, πρόταση εργασίας ή απλώς μια ερώτηση — στείλε μου μήνυμα και θα σου απαντήσω, συνήθως μέσα σε 24 ώρες.", "I am": "Είμαι", "An individual": "Ιδιώτης", "A business": "Επιχείρηση", "A recruiter": "Recruiter", "Name": "Όνομα", "Email": "Email", "Phone": "Τηλέφωνο", "(optional)": "(προαιρετικό)", "What do you need?": "Τι χρειάζεσαι;", "Custom software / app": "Software / εφαρμογή", "Website / web app": "Ιστοσελίδα / web εφαρμογή", "Process automation": "Αυτοματοποίηση εργασιών", "Web scraping / data collection": "Web scraping / συλλογή δεδομένων", "API / integration": "API / διασύνδεση συστημάτων", "Database / data cleanup": "Βάση δεδομένων / καθαρισμός δεδομένων", "Computer vision": "Computer vision", "Desktop app / internal tool": "Desktop εφαρμογή / εσωτερικό εργαλείο", "Job opportunity": "Πρόταση εργασίας", "Something else": "Κάτι άλλο", "Message": "Μήνυμα", "Send message": "Αποστολή μηνύματος", "Sending…": "Αποστολή…", "Your details are used only to reply to you.": "Τα στοιχεία σου χρησιμοποιούνται μόνο για να σου απαντήσω.", "Briefly describe what you’d like to automate or build…": "Περίγραψε σύντομα τι θα ήθελες να αυτοματοποιήσεις ή να φτιάξουμε…", "Please fill in your name, email and message.": "Συμπλήρωσε το όνομα, το email και το μήνυμά σου.", "Please enter a valid email address.": "Γράψε ένα έγκυρο email.", "Thanks! Your message was sent — I’ll get back to you soon.": "Ευχαριστώ! Το μήνυμά σου στάλθηκε — θα σου απαντήσω σύντομα.", "Sorry, the message could not be sent. Please try again or use the email button above.": "Δυστυχώς το μήνυμα δεν στάλθηκε. Δοκίμασε ξανά ή χρησιμοποίησε το κουμπί του email παραπάνω.", "// off the keyboard": "// μακριά από το πληκτρολόγιο", "Hiking": "Πεζοπορία", "Mountains, trails & climbing routes": "Βουνά, μονοπάτια & αναρριχητικές διαδρομές", "Recent highlights": "Πρόσφατα highlights", "Meteora–Pyli Geopark, Thessaly · difficulty D": "Γεωπάρκο Μετεώρων–Πύλης, Θεσσαλία · δυσκολία D", "See the route ↗": "Δες τη διαδρομή ↗", "Running": "Τρέξιμο", "Road races & night runs": "Αγώνες δρόμου & νυχτερινά τρεξίματα", "November 2026": "Νοέμβριος 2026", "Thessaloniki International Night Half Marathon – ZeniΘ": "Διεθνής Νυχτερινός Ημιμαραθώνιος Θεσσαλονίκης – ZeniΘ", "October 2026": "Οκτώβριος 2026", "Football": "Ποδόσφαιρο", "Team sports for many years": "Ομαδικά αθλήματα εδώ και χρόνια", "Nikoloudis 8x8": "Nikoloudis 8x8", "Since 2019": "Από το 2019", "© 2026 Gavriil Ilikidis · Thessaloniki": "© 2026 Γαβριήλ Ηλικίδης · Θεσσαλονίκη", "Gavriil Ilikidis — top": "Γαβριήλ Ηλικίδης — αρχή σελίδας", "Quick actions": "Γρήγορες ενέργειες", "Call": "Κλήση", "Gavriil Ilikidis · Software Engineer": "Γαβριήλ Ηλικίδης · Software Engineer"};
+const EL={"Combo lost": "Το combo χάθηκε", "Computer vision": "Computer vision", "Backend": "Backend", "Data": "Δεδομένα", "Full-stack": "Full-stack", "Detects faults in solar panels from drone thermal images with YOLOv8 — with a web app to review detections, edit labels and generate PDF reports.": "Εντοπίζει βλάβες σε φωτοβολταϊκά από θερμικές εικόνες drone με YOLOv8 — με web εφαρμογή για έλεγχο των ανιχνεύσεων, διόρθωση ετικετών και δημιουργία αναφορών PDF.", "Online store for e-books and video courses — buy single titles or get unlimited access with a monthly subscription.": "Online κατάστημα για e-books και video μαθήματα — αγορά μεμονωμένων τίτλων ή απεριόριστη πρόσβαση με μηνιαία συνδρομή.", "No thanks, just download": "Όχι, ευχαριστώ, μόνο λήψη", "Download my CV": "Λήψη βιογραφικού", "Leave your email and the download starts right away.": "Αφήστε το email σας και η λήψη ξεκινάει αμέσως.", "Your email": "Το email σας", "you@company.com": "onoma@etaireia.gr", "✓ Thanks! Your download has started.": "✓ Ευχαριστώ! Η λήψη ξεκίνησε.", "Didn’t start?": "Δεν ξεκίνησε;", "Download it here": "Κατεβάστε το εδώ", "Close": "Κλείσιμο", "Show email": "Εμφάνιση email", "Show phone": "Εμφάνιση τηλεφώνου", "Copy": "Αντιγραφή", "Copied!": "Αντιγράφηκε!", "Tap twice for a higher jump with a backflip — land it clean for bonus points": "Πάτα δύο φορές για ψηλότερο άλμα με backflip — προσγειώσου σωστά για bonus πόντους", "Snow Rider game": "Παιχνίδι Snow Rider", "Jump over obstacles, grind the rails, fly off the ramps and collect stars ⭐ and gifts 🎁. Press again in the air for a backflip — a perfect landing gives bonus points.": "Πήδα πάνω από τα εμπόδια, κάνε grind στα κάγκελα, πέτα από τις ράμπες και μάζεψε αστέρια ⭐ και δώρα 🎁. Πάτα ξανά στον αέρα για backflip — η τέλεια προσγείωση δίνει bonus πόντους.", "Jump · press again in the air for a higher jump with a backflip — land it clean for bonus points": "Άλμα · πάτα ξανά στον αέρα για ψηλότερο άλμα με backflip — προσγειώσου σωστά για bonus πόντους", "Green Run": "Πράσινη πίστα", "Blue Run": "Μπλε πίστα", "Red Run": "Κόκκινη πίστα", "Black Run": "Μαύρη πίστα", "Sketchy!": "Παραλίγο!", "PERFECT BACKFLIP!": "ΤΕΛΕΙΟ BACKFLIP!", "AIR!": "ΠΤΗΣΗ!", "Combo": "Combo", "Perfect backflips": "Τέλεια backflips", "Best combo": "Καλύτερο combo", "Programming Languages": "Γλώσσες προγραμματισμού", "Data & Databases": "Δεδομένα & βάσεις δεδομένων", "Backend & Integration": "Backend & διασυνδέσεις", "Computer Vision & Automation": "Computer vision & αυτοματοποίηση", "DevOps & Tools": "DevOps & εργαλεία", "Systems & Networking": "Συστήματα & δίκτυα", "Networking": "Δίκτυα", "Get a quote": "Ζητήστε προσφορά", "Gaming": "Gaming", "Team-based tactical games": "Ομαδικά παιχνίδια τακτικής", "Favourites": "Αγαπημένα", "Teamwork, communication & quick decisions": "Ομαδικότητα, επικοινωνία & γρήγορες αποφάσεις", "Strategy, positioning & staying calm under pressure": "Στρατηγική, τοποθέτηση & ψυχραιμία υπό πίεση", "High score": "Ρεκόρ", "by": "από", "You": "Εσύ", "Coming soon": "Έρχεται σύντομα", "New apps, games & tools are on the way.": "Νέες εφαρμογές, παιχνίδια & εργαλεία έρχονται.", "I’m building new side projects in my free time. Subscribe and be the first to know when something launches — no spam, just the occasional update.": "Φτιάχνω νέα projects στον ελεύθερο χρόνο μου. Εγγραφείτε και μάθετε πρώτοι όταν κυκλοφορήσει κάτι καινούριο — χωρίς spam, μόνο μια ενημέρωση πού και πού.", "📱 Apps": "📱 Εφαρμογές", "🎮 Games": "🎮 Παιχνίδια", "🛠️ Tools": "🛠️ Εργαλεία", "🌐 Open source": "🌐 Open source", "Get updates by email": "Λάβετε ενημερώσεις στο email σας", "Subscribe": "Εγγραφή", "Subscribing…": "Εγγραφή…", "You can unsubscribe anytime — just reply to any email.": "Μπορείτε να διαγραφείτε όποτε θέλετε — απλώς απαντήστε σε οποιοδήποτε email.", "You’re in! I’ll let you know when something new launches.": "Έγινε! Θα σας ενημερώσω όταν κυκλοφορήσει κάτι νέο.", "Sorry, something went wrong. Please try again later.": "Κάτι πήγε στραβά. Δοκιμάστε ξανά αργότερα.", "you@example.com": "onoma@email.com", "// thanks": "// ευχαριστώ", "Thanks for visiting my site!": "Ευχαριστώ για την επίσκεψη!", "Before you go — can you beat the high score?": "Πριν φύγεις — μπορείς να σπάσεις το ρεκόρ;", "Jump over the bugs and drones — but watch out for the high ones. Every stage gets faster.": "Πήδα πάνω από τα bugs και τα drones — αλλά πρόσεχε τα ψηλά. Κάθε επίπεδο γίνεται πιο γρήγορο.", "Click": "Κλικ", "Jump · press twice for a double jump": "Άλμα · πάτα δύο φορές για διπλό άλμα", "Play": "Παίξε", "Game over": "Game over", "Your username": "Το username σου", "Save": "Αποθήκευση", "Play again": "Ξαναπαίξε", "Jump": "Άλμα", "Duck": "Σκύψε", "Jump (twice for double jump)": "Άλμα (δύο φορές για διπλό άλμα)", "🏆 Leaderboard": "🏆 Κατάταξη", "Top 10 on this device": "Top 10 σε αυτή τη συσκευή", "Your best": "Το ρεκόρ σου", "Leaderboard": "Κατάταξη", "Bug Runner game": "Παιχνίδι Bug Runner", "Stage": "Επίπεδο", "You reached": "Έφτασες στο", "new personal best!": "νέο προσωπικό ρεκόρ!", "Saved! You are": "Αποθηκεύτηκε! Είσαι", "on the leaderboard.": "στην κατάταξη.", "Saved! Keep playing to reach the top 10.": "Αποθηκεύτηκε! Συνέχισε να παίζεις για να μπεις στο top 10.", "Menu": "Μενού", "Gavriil Ilikidis": "Γαβριήλ Ηλικίδης", "Gavriil": "Γαβριήλ", "Ilikidis": "Ηλικίδης", "Freelance": "Freelance", "Experience": "Εμπειρία", "Projects": "Projects", "Skills": "Δεξιότητες", "Education": "Σπουδές", "Hobbies": "Hobbies", "Available for freelance projects": "Διαθέσιμος για freelance projects", "Thessaloniki, Greece": "Θεσσαλονίκη", "Software Engineer · Backend & Data.": "Software Engineer · Backend & Data.", "I build REST APIs with Java/Spring Boot and data pipelines in Python, and ship them with Docker. On the data side, I’ve cleansed and enriched large-scale CRM datasets, designed MySQL and PostgreSQL databases with triggers and stored procedures, and built web scraping pipelines — plus a YOLOv8 computer-vision system that analyses drone imagery.": "Αναπτύσσω REST APIs με Java/Spring Boot και data pipelines σε Python, και τα κάνω deploy με Docker. Στα δεδομένα, έχω καθαρίσει και εμπλουτίσει μεγάλα σύνολα δεδομένων CRM, έχω σχεδιάσει βάσεις MySQL και PostgreSQL με triggers και stored procedures και έχω φτιάξει pipelines web scraping — καθώς και ένα σύστημα computer vision με YOLOv8 που αναλύει εικόνες drone.", "Download CV": "Λήψη βιογραφικού", "// freelance": "// freelance", "Custom software, built around your business.": "Λογισμικό στα μέτρα της επιχείρησής σας.", "I build software of every kind — mobile, web and desktop apps, websites, automations, data tools and integrations. Whatever you need, from a small script to a complete system, I can design, build and deliver it.": "Αναλαμβάνω projects κάθε είδους — mobile, web και desktop εφαρμογές, ιστοσελίδες, αυτοματοποιήσεις, εργαλεία δεδομένων και διασυνδέσεις συστημάτων. Ό,τι software κι αν χρειάζεστε, από ένα μικρό script μέχρι ένα ολοκληρωμένο σύστημα, μπορώ να το σχεδιάσω, να το υλοποιήσω και να σας το παραδώσω.", "Get a free quote": "Ζητήστε δωρεάν προσφορά", "For individuals": "Για ιδιώτες", "For small businesses": "Για μικρές επιχειρήσεις", "For companies": "Για εταιρείες", "See what I can do for you": "Δείτε τι μπορώ να κάνω για εσάς", "Hide services": "Απόκρυψη υπηρεσιών", "8 services · how we work together": "8 υπηρεσίες · πώς συνεργαζόμαστε", "Custom software": "Software κατά παραγγελία", "Any idea turned into working software — tailored to how you or your business actually works.": "Κάθε ιδέα γίνεται λειτουργικό software — προσαρμοσμένο στον τρόπο που δουλεύετε εσείς ή η επιχείρησή σας.", "Mobile & web apps, websites": "Mobile, Web εφαρμογές & ιστοσελίδες", "Mobile apps, modern websites, booking or ordering systems, dashboards and admin panels that work great on any device.": "Εφαρμογές για κινητά, σύγχρονες ιστοσελίδες, συστήματα κρατήσεων ή παραγγελιών, dashboards και πάνελ διαχείρισης που δουλεύουν άψογα σε κάθε συσκευή.", "Automation": "Αυτοματοποιήσεις", "Turn repetitive manual work into automatic flows: Excel/CSV, files, emails, scheduled jobs and PDF reports.": "Μετατρέπω τις επαναλαμβανόμενες χειροκίνητες εργασίες σε αυτόματες διαδικασίες: Excel/CSV, αρχεία, emails, προγραμματισμένες εργασίες και αναφορές PDF.", "Desktop apps & tools": "Desktop εφαρμογές & εργαλεία", "Programs and internal tools for your team — inventory, invoicing helpers, file processors and more.": "Προγράμματα και εσωτερικά εργαλεία για την ομάδα σας — αποθήκη, βοηθήματα τιμολόγησης, επεξεργασία αρχείων και πολλά άλλα.", "APIs & integrations": "APIs & διασυνδέσεις", "Connect the tools you already use and make them talk to each other; robust backend services.": "Συνδέω τα εργαλεία που ήδη χρησιμοποιείτε ώστε να «μιλάνε» μεταξύ τους· αξιόπιστα backend services.", "Data & databases": "Δεδομένα & βάσεις δεδομένων", "Database design, migrations, cleanup of messy data and reports that answer your questions.": "Σχεδιασμός βάσεων δεδομένων, μεταφορά δεδομένων, καθαρισμός «βρώμικων» δεδομένων και αναφορές που απαντούν στα ερωτήματά σας.", "Web scraping": "Web scraping", "Collect prices, listings or public data from websites automatically, delivered clean in Excel or a database.": "Αυτόματη συλλογή τιμών, αγγελιών ή δημόσιων δεδομένων από ιστοσελίδες, παραδοτέα καθαρά σε Excel ή σε βάση δεδομένων.", "AI & machine learning": "Τεχνητή νοημοσύνη & machine learning", "AI-powered projects: chatbots and smart assistants, automatic processing of documents and text, predictions from your data, plus image analysis and object detection.": "Projects με τεχνητή νοημοσύνη: chatbots και έξυπνοι βοηθοί, αυτόματη επεξεργασία εγγράφων και κειμένων, προβλέψεις από τα δεδομένα σας, καθώς και ανάλυση εικόνας και ανίχνευση αντικειμένων.", "See an example →": "Δείτε ένα παράδειγμα →", "Tell me what you need": "Πείτε μου τι χρειάζεστε", "Fill in the form below — a few lines are enough.": "Συμπληρώστε τη φόρμα παρακάτω — λίγες γραμμές αρκούν.", "Free quote": "Δωρεάν προσφορά", "I reply with a plan, timeline and price.": "Σας απαντώ με πλάνο, χρονοδιάγραμμα και τιμή.", "Build & deliver": "Υλοποίηση & παράδοση", "You get a working solution plus support.": "Λαμβάνετε μια λύση που δουλεύει, μαζί με υποστήριξη.", "// experience": "// εμπειρία", "Work experience": "Επαγγελματική εμπειρία", "Nov 2025 – Jul 2026": "Νοέ 2025 – Ιούλ 2026", "Veeva Systems · Thessaloniki": "Veeva Systems · Θεσσαλονίκη", "Cleansed and enriched large-scale CRM datasets, improving accuracy, consistency and completeness.": "Καθαρισμός και εμπλουτισμός μεγάλων συνόλων δεδομένων CRM, βελτιώνοντας την ακρίβεια, τη συνέπεια και την πληρότητά τους.", "Resolved complex data issues with cross-functional teams, keeping systems reliable for end users.": "Επίλυση σύνθετων προβλημάτων δεδομένων σε συνεργασία με διατμηματικές ομάδες, διατηρώντας τα συστήματα αξιόπιστα για τους τελικούς χρήστες.", "Enforced strict data governance and regulatory standards for customer records.": "Τήρηση αυστηρών προτύπων διακυβέρνησης δεδομένων και κανονιστικών απαιτήσεων στα αρχεία πελατών.", "Software Engineer — Freelance": "Software Engineer — Freelance", "Sep 2025 – Mar 2026": "Σεπ 2025 – Μάρ 2026", "Toposol · Computer Vision System for PV Fault Detection": "Toposol · Σύστημα computer vision για εντοπισμό βλαβών σε φωτοβολταϊκά", "Delivered an end-to-end Python application detecting photovoltaic faults in thermal drone imagery with YOLOv8.": "Παράδοση ολοκληρωμένης εφαρμογής Python που εντοπίζει βλάβες σε φωτοβολταϊκά από θερμικές εικόνες drone με YOLOv8.", "Designed a pipeline that analyses imagery far faster than manual review and auto-generates PDF reports.": "Σχεδιασμός pipeline που αναλύει τις εικόνες πολύ γρηγορότερα από τον χειροκίνητο έλεγχο και παράγει αυτόματα αναφορές PDF.", "Containerized the application and supporting services with Docker.": "Containerization της εφαρμογής και των συνοδευτικών υπηρεσιών με Docker.", "Software Engineering Intern": "Software Engineering Intern", "Apr 2023 – Oct 2023": "Απρ 2023 – Οκτ 2023", "FoodTec Solutions · Thessaloniki": "FoodTec Solutions · Θεσσαλονίκη", "Advanced from QA to Java development, contributing production features across the SDLC.": "Εξέλιξη από το QA στην ανάπτυξη σε Java, με συμμετοχή σε λειτουργίες παραγωγής σε όλο τον κύκλο ανάπτυξης (SDLC).", "Engineered and optimized features in Java-based applications.": "Ανάπτυξη και βελτιστοποίηση λειτουργιών σε εφαρμογές Java.", "Developed automated tests and pre-release validation, reducing regressions.": "Ανάπτυξη αυτοματοποιημένων tests και ελέγχων πριν από κάθε release, μειώνοντας τα regressions.", "// projects": "// projects", "Selected projects": "Επιλεγμένα projects", "All repos on GitHub →": "Όλα τα repos στο GitHub →", "Sep 2026": "Σεπ 2026", "REST API with business rules for stock availability and loans, validation, Swagger docs and 44 automated tests.": "REST API με επιχειρησιακούς κανόνες για διαθεσιμότητα αντιτύπων και δανεισμούς, validation, τεκμηρίωση Swagger και 44 αυτοματοποιημένα tests.", "View repository": "Προβολή repository", "May 2025": "Μάι 2025", "Bibliometric Database": "Βιβλιομετρική βάση δεδομένων", "· BSc thesis": "· Πτυχιακή εργασία", "Web scraping pipeline feeding a MySQL database with triggers and stored procedures, exposed through a REST API.": "Pipeline web scraping που τροφοδοτεί βάση MySQL με triggers και stored procedures, διαθέσιμη μέσω REST API.", "// skills": "// δεξιότητες", "Tech stack": "Τεχνολογίες", "Languages": "Γλώσσες προγραμματισμού", "Backend & data": "Backend & δεδομένα", "Testing": "Testing", "DevOps & tools": "DevOps & εργαλεία", "CV & automation": "Computer vision & αυτοματοποίηση", "// education": "// σπουδές", "Education & more": "Σπουδές & επιπλέον στοιχεία", "Jul 2025": "Ιούλ 2025", "BSc in Information Technology Engineering": "Πτυχίο Μηχανικών Πληροφορικής", "International Hellenic University, Sindos · Thesis on a bibliometric database for Greek CS departments · Peer tutor in programming & databases.": "Διεθνές Πανεπιστήμιο της Ελλάδος, Σίνδος · Πτυχιακή εργασία σε βιβλιομετρική βάση δεδομένων για τα ελληνικά τμήματα Πληροφορικής · Βοηθός διδασκαλίας συμφοιτητών σε προγραμματισμό & βάσεις δεδομένων.", "Additional": "Επιπλέον", "Languages & extras": "Γλώσσες & λοιπά στοιχεία", "Greek (native) · English (professional working proficiency). Military service completed · Driving licence A & B, own car · Volunteer at Kivotos.": "Ελληνικά (μητρική) · Αγγλικά (επαγγελματικό επίπεδο). Εκπληρωμένες στρατιωτικές υποχρεώσεις · Δίπλωμα οδήγησης Α & Β, ιδιόκτητο αυτοκίνητο · Εθελοντής στην Κιβωτό.", "// contact": "// επικοινωνία", "Let’s talk about your project.": "Ας μιλήσουμε για το project σας.", "Freelance project, job opportunity or just a question — send me a message and I’ll get back to you, usually within 24 hours.": "Freelance project, πρόταση εργασίας ή απλώς μια ερώτηση — στείλτε μου μήνυμα και θα σας απαντήσω, συνήθως μέσα σε 24 ώρες.", "I am": "Είμαι", "An individual": "Ιδιώτης", "A business": "Επιχείρηση", "A recruiter": "Recruiter", "Name": "Όνομα", "Email": "Email", "Phone": "Τηλέφωνο", "(optional)": "(προαιρετικό)", "What do you need?": "Τι χρειάζεστε;", "Custom software / app": "Software / εφαρμογή", "Website / web app": "Ιστοσελίδα / web εφαρμογή", "Process automation": "Αυτοματοποίηση εργασιών", "Web scraping / data collection": "Web scraping / συλλογή δεδομένων", "API / integration": "API / διασύνδεση συστημάτων", "Database / data cleanup": "Βάση δεδομένων / καθαρισμός δεδομένων", "Desktop app / internal tool": "Desktop εφαρμογή / εσωτερικό εργαλείο", "Job opportunity": "Πρόταση εργασίας", "Something else": "Κάτι άλλο", "Message": "Μήνυμα", "Send message": "Αποστολή μηνύματος", "Sending…": "Αποστολή…", "Your details are used only to reply to you.": "Τα στοιχεία σας χρησιμοποιούνται μόνο για να σας απαντήσω.", "Briefly describe what you’d like to automate or build…": "Περιγράψτε σύντομα τι θα θέλατε να αυτοματοποιήσουμε ή να φτιάξουμε…", "Please fill in your name, email and message.": "Συμπληρώστε το όνομα, το email και το μήνυμά σας.", "Please enter a valid email address.": "Γράψτε ένα έγκυρο email.", "Thanks! Your message was sent — I’ll get back to you soon.": "Ευχαριστώ! Το μήνυμά σας στάλθηκε — θα σας απαντήσω σύντομα.", "Sorry, the message could not be sent. Please try again or use the email button above.": "Δυστυχώς το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή χρησιμοποιήστε το κουμπί του email παραπάνω.", "// off the keyboard": "// μακριά από το πληκτρολόγιο", "Hiking": "Πεζοπορία", "Mountains, trails & climbing routes": "Βουνά, μονοπάτια & αναρριχητικές διαδρομές", "Recent highlights": "Πρόσφατα highlights", "Meteora–Pyli Geopark, Thessaly · difficulty D": "Γεωπάρκο Μετεώρων–Πύλης, Θεσσαλία · δυσκολία D", "See the route ↗": "Προβολή διαδρομής ↗", "Running": "Τρέξιμο", "Road races & night runs": "Αγώνες δρόμου & νυχτερινά τρεξίματα", "November 2026": "Νοέμβριος 2026", "Thessaloniki International Night Half Marathon – ZeniΘ": "Διεθνής Νυχτερινός Ημιμαραθώνιος Θεσσαλονίκης – ZeniΘ", "October 2026": "Οκτώβριος 2026", "Football": "Ποδόσφαιρο", "Team sports for many years": "Ομαδικά αθλήματα εδώ και χρόνια", "Nikoloudis 8x8": "Nikoloudis 8x8", "Since 2019": "Από το 2019", "© 2026 Gavriil Ilikidis · Thessaloniki": "© 2026 Γαβριήλ Ηλικίδης · Θεσσαλονίκη", "Gavriil Ilikidis — top": "Γαβριήλ Ηλικίδης — αρχή σελίδας", "Quick actions": "Γρήγορες ενέργειες", "Call": "Κλήση", "Gavriil Ilikidis · Software Engineer": "Γαβριήλ Ηλικίδης · Software Engineer", "Profile": "Προφίλ", "Freelance & contact": "Freelance & επικοινωνία", "Game": "Παιχνίδι", "Pages": "Σελίδες", "Next": "Επόμενο", "Experience & projects": "Εμπειρία & projects"};
 let LANG='en';
 const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
 {
@@ -823,7 +889,7 @@ const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
     document.title=T(title);
     if(window.redrawGame)redrawGame();
     btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
-    const fb=document.getElementById('flbtn');if(fb){fb.querySelector('b').textContent=T(fb.getAttribute('aria-expanded')==='true'?'Hide services':'See what I can build for you')}
+    const fb=document.getElementById('flbtn');if(fb){fb.querySelector('b').textContent=T(fb.getAttribute('aria-expanded')==='true'?'Hide services':'See what I can do for you')}
     for(const id of ['fmsg','nlmsg']){const fm=document.getElementById(id);if(fm){fm.className='formmsg';fm.textContent=''}}
   };
   btns.forEach(b=>b.addEventListener('click',()=>{apply(b.dataset.lang);try{localStorage.setItem('lang',b.dataset.lang)}catch(e){}}));
@@ -865,7 +931,7 @@ const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
 
 {
   const b=document.getElementById('flbtn'),c=document.getElementById('flmore'),t=b.querySelector('b');
-  b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);c.classList.toggle('open',o);t.textContent=T(o?'Hide services':'See what I can build for you')});
+  b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);c.classList.toggle('open',o);t.textContent=T(o?'Hide services':'See what I can do for you')});
 }
 
 {
@@ -1422,6 +1488,44 @@ const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
     F.hidden=true;DONE.hidden=false;B.disabled=false;F.reset();
   });
 }
+</script>
+
+<script>
+(()=>{const nv=document.querySelector('nav.top'),R=document.documentElement;
+  const setH=()=>R.style.setProperty('--navh',nv.offsetHeight+'px');setH();addEventListener('resize',setH);
+  const pages=[...document.querySelectorAll('.page')],dots=[...document.querySelectorAll('.pdots a')];
+  let t=0;const upd=()=>{t=0;const y=innerHeight*.45;let i=0;pages.forEach((p,k)=>{if(p.getBoundingClientRect().top<=y)i=k});
+    if(innerHeight+scrollY>=R.scrollHeight-4)i=pages.length-1;dots.forEach((d,k)=>d.classList.toggle('on',k===i))};
+  // never leave the view resting between two pages: after scrolling stops, settle on one of them
+  let st=0;const settle=()=>{if(performance.now()<lockTo){st=setTimeout(settle,150);return}
+    const h=nv.offsetHeight,vh=innerHeight;
+    for(let k=0;k<pages.length-1;k++){const b=pages[k].getBoundingClientRect().bottom;
+      if(b>h+2&&b<vh-2){const showNext=vh-b,showCur=b-h,curTall=pages[k].offsetHeight>vh-h+4;
+        const toNext=curTall?showNext>(vh-h)*.5:showNext>showCur;
+        scrollBy({top:toNext?b-h:b-vh,behavior:'smooth'});lockTo=performance.now()+500;break}}};
+  addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd);clearTimeout(st);st=setTimeout(settle,160)},{passive:true});upd();
+  // desktop: the mouse wheel turns pages; long pages scroll normally until their end
+  const fine=matchMedia('(pointer:fine)');let lockTo=0,holdTo=0,lastW=0;
+  const H=()=>nv.offsetHeight;
+  const cur=()=>{const y=H()+2;let i=0;pages.forEach((p,k)=>{if(p.getBoundingClientRect().top<=y)i=k});return i};
+  const go=(k,up)=>{const p=pages[k],r=p.getBoundingClientRect();let y=scrollY+r.top-H();
+    if(up)y=Math.max(y,scrollY+r.bottom-innerHeight);scrollTo({top:y,behavior:'smooth'});lockTo=performance.now()+800;holdTo=lockTo+1200};
+  addEventListener('wheel',e=>{
+    if(!fine.matches||innerWidth<901||innerHeight<560||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+    if(document.querySelector('.cvm:not([hidden])'))return;
+    const now=performance.now(),gap=now-lastW;lastW=now;
+    if(now<lockTo||(now<holdTo&&gap<150)){e.preventDefault();return}
+    holdTo=0;const d=e.deltaY;if(!d)return;
+    const i=cur(),r=pages[i].getBoundingClientRect(),below=r.bottom-innerHeight,above=H()-r.top;
+    if(d>0){
+      if(below<=2){if(i<pages.length-1){e.preventDefault();go(i+1)}}
+      else if(d>below){e.preventDefault();scrollBy({top:below,behavior:'smooth'});lockTo=now+450}
+    }else{
+      if(above<=2){if(i>0){e.preventDefault();go(i-1,true)}}
+      else if(-d>above){e.preventDefault();scrollBy({top:-above,behavior:'smooth'});lockTo=now+450}
+    }
+  },{passive:false});
+})();
 </script>
 </body>
 </html>
