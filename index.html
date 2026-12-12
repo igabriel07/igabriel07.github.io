@@ -23,7 +23,9 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%232e8bff'/><text x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='white'>GI</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"></noscript>
 <style>
 :root{
   --bg:#08090d;--bg2:#0f1117;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
@@ -94,7 +96,7 @@ nav.top .navrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1
 
 .lang{display:flex;padding:3px;border-radius:12px;border:1px solid var(--line2);background:var(--card)}
 .lang button{min-width:40px;height:38px;border:0;border-radius:9px;background:transparent;color:var(--mute);font:600 13px Inter,sans-serif;cursor:pointer;letter-spacing:.02em}
-.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.lang button[aria-pressed=true]{background:#1a6ee0;color:#fff}
 .lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 /* buttons */
@@ -128,6 +130,7 @@ html[lang="el"] .only-en,html:not([lang="el"]) .only-el{display:none}
 .portrait::before{content:"";position:absolute;inset:-3px;border-radius:32px;background:conic-gradient(from 140deg,var(--acc),var(--acc2),#22d3ee,var(--acc));animation:spin 10s linear infinite;filter:blur(.5px)}
 .portrait::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(46,139,255,.35),transparent 65%);z-index:-1}
 @keyframes spin{to{filter:hue-rotate(360deg) blur(.5px)}}
+.portrait picture{display:block;position:relative;width:100%;height:100%}
 .portrait img{position:relative;width:100%;height:100%;object-fit:cover;object-position:55% 28%;border-radius:30px;display:block;background:#fff}
 .chip-float{position:absolute;bottom:18px;left:-18px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--bg2) 85%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line2);font:500 13px "JetBrains Mono",monospace;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .chip-float span{color:var(--acc)}
@@ -495,11 +498,11 @@ section.s.page{padding-bottom:calc(clamp(40px,6vw,80px) + 48px)}
 #pg-cv{--gc:color-mix(in srgb,#a78bfa 22%,transparent)}
 #news{--gc:color-mix(in srgb,var(--acc2) 20%,transparent)}
 #play{--gc:color-mix(in srgb,var(--pink) 16%,transparent)}
-.pdots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:12px}
-.pdots a{position:relative;display:block;width:10px;height:10px;border-radius:6px;background:color-mix(in srgb,var(--ink) 28%,transparent);transition:height .3s,background .3s}
-.pdots a:hover{background:color-mix(in srgb,var(--ink) 60%,transparent)}
-.pdots a.on{height:28px;background:var(--acc)}
-.pdots a::after{content:attr(aria-label);position:absolute;right:22px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.pdots{position:fixed;right:11px;top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;align-items:center;gap:0}
+.pdots a{position:relative;display:block;width:10px;height:10px;padding:7px;box-sizing:content-box;background-clip:content-box;border-radius:12px;background-color:color-mix(in srgb,var(--ink) 28%,transparent);transition:height .3s,background-color .3s}
+.pdots a:hover{background-color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.pdots a.on{height:28px;background-color:var(--acc)}
+.pdots a::after{content:attr(aria-label);position:absolute;right:30px;top:50%;transform:translate(6px,-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);padding:5px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
 .pdots a:hover::after{opacity:1;transform:translate(0,-50%)}
 @media(max-width:900px){.pdots{display:none}}
 
@@ -516,7 +519,7 @@ section.s.page{padding-bottom:calc(clamp(40px,6vw,80px) + 48px)}
 
 <nav class="top">
   <div class="navrow">
-    <a class="logo" href="#" aria-label="Gavriil Ilikidis — top"><i>GI</i><span class="lname">Gavriil Ilikidis</span></a>
+    <a class="logo" href="#" title="Back to top"><i>GI</i><span class="lname">Gavriil Ilikidis</span></a>
     <div class="menu" id="mainmenu">
       <a href="#freelance" class="hot">Freelance</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#hobbies">Hobbies</a><a href="#contact" class="mq">Get a quote</a>
     </div>
@@ -557,7 +560,7 @@ section.s.page{padding-bottom:calc(clamp(40px,6vw,80px) + 48px)}
       </div>
     </div>
     <div class="portrait rv">
-      <img src="photo.jpg?v=2" alt="Gavriil Ilikidis" width="340" height="340">
+      <picture><source type="image/webp" srcset="photo-340.webp?v=2 340w, photo.webp?v=2 680w" sizes="(max-width:760px) 88px, 340px"><img decoding="async" fetchpriority="high" src="photo.jpg?v=2" alt="Gavriil Ilikidis" width="340" height="340"></picture>
     </div>
   </div>
 
@@ -1529,25 +1532,25 @@ const T=s=>LANG==='el'&&EL[s]?EL[s]:s;
         scrollBy({top:toNext?b-h:b-vh,behavior:'smooth'});lockTo=performance.now()+500;break}}};
   addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(upd);clearTimeout(st);st=setTimeout(settle,160)},{passive:true});upd();
   // grid mask: the grid shows only in empty space, never behind text, buttons, images or cards
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,1));
   const BOX='.card,.fl,.gwin,.xmas,.soon,form,.portrait,img,input,textarea,select,button,.btn,.tag,.badge,.reveal,.hs,.pnext,.tl';
   const isText=el=>[...el.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim());
-  const masks=()=>{pages.forEach(pg=>{const R=pg.getBoundingClientRect();if(!R.width)return;const S=.25,c=document.createElement('canvas');
+  const mask1=pg=>{{const R=pg.getBoundingClientRect();if(!R.width)return;const S=.25,c=document.createElement('canvas');
     c.width=Math.ceil(R.width*S);c.height=Math.ceil(R.height*S);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
     x.globalCompositeOperation='destination-out';x.shadowColor='#000';x.shadowBlur=10;
     const cut=r=>{if(!r.width||!r.height)return;const p=16;x.fillRect((r.left-R.left-p)*S,(r.top-R.top-p)*S,(r.width+2*p)*S,(r.height+2*p)*S)};
     pg.querySelectorAll('*').forEach(el=>{if(el.matches('canvas.snowfx,svg *,.pnext *'))return;
       const box=el.matches(BOX);if(!box&&!isText(el))return;
       const up=el.parentElement.closest(BOX);if(up&&pg.contains(up))return;
-      if(getComputedStyle(el).display==='none')return;
       if(box)cut(el.getBoundingClientRect());else for(const r of el.getClientRects())cut(r)});
-    pg.style.setProperty('--gmask','url('+c.toDataURL()+')')})};
-  let mt=0;const remask=(d=200)=>{clearTimeout(mt);mt=setTimeout(masks,d)};
-  addEventListener('resize',()=>remask(250));addEventListener('load',()=>remask(50));
-  if(document.fonts)document.fonts.ready.then(()=>remask(50));
+    pg.style.setProperty('--gmask','url('+c.toDataURL('image/webp',.6)+')')}};
+  const masks=()=>{let i=0;const step=()=>{if(i<pages.length){mask1(pages[i++]);idle(step,{timeout:600})}};step()};
+  let mt=0;const remask=(d=200)=>{clearTimeout(mt);mt=setTimeout(()=>idle(masks,{timeout:800}),d)};
+  addEventListener('resize',()=>remask(250));addEventListener('load',()=>remask(1200));
+  if(document.fonts)document.fonts.ready.then(()=>remask(1200));
   new MutationObserver(()=>remask(120)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('click',e=>{if(e.target.closest('#flbtn,.seg,button'))remask(700)});
   document.addEventListener('transitionend',e=>{if(e.target.classList&&e.target.classList.contains('rv'))remask(150)});
-  remask(600);
   // desktop: the mouse wheel turns pages; long pages scroll normally until their end
   const fine=matchMedia('(pointer:fine)');let lockTo=0,holdTo=0,lastW=0;
   const H=()=>nv.offsetHeight;
