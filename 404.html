@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found · Gavriil Ilikidis</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%232e8bff'/><text x='32' y='42' font-family='Arial' font-size='26' font-weight='700' text-anchor='middle' fill='white'>GI</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" media="print" onload="this.media='all'">
+<script data-goatcounter="https://ilikidis.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+:root{--bg:#08090d;--bg2:#0f1117;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#f2f4f8;--mute:#9aa3b5;--dim:#6b7388;--acc:#2e8bff;--acc2:#22d3ee;--pink:#ff4fa3;--ok:#3ee08f}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{min-height:100svh;background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,transparent 25%,#000 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,transparent 25%,#000 75%);opacity:.7}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:float 18s ease-in-out infinite}
+.orb.a{width:520px;height:520px;background:var(--acc);top:-220px;right:-140px}
+.orb.b{width:420px;height:420px;background:var(--acc2);bottom:-220px;left:-160px;opacity:.25;animation-delay:-6s}
+.orb.c{width:300px;height:300px;background:var(--pink);bottom:-160px;right:20%;opacity:.18;animation-delay:-12s}
+@keyframes float{50%{transform:translate(30px,40px)}}
+header{position:relative;z-index:1;padding:20px max(4vw,18px);display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 17px Sora,sans-serif}
+.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font:800 13px Sora,sans-serif;font-style:normal;color:#fff}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line2);border-radius:11px}
+.lang button{min-width:38px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 13px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:#1a6ee0;color:#fff}
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px max(4vw,18px) 56px}
+.k{font:500 14px "JetBrains Mono",monospace;color:var(--pink);letter-spacing:.04em}
+.big{font:800 clamp(110px,22vw,220px)/.9 Sora,sans-serif;letter-spacing:-.05em;margin:10px 0 6px;background:linear-gradient(100deg,var(--ink) 10%,var(--acc) 45%,var(--acc2) 75%,var(--pink) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+h1{font:700 clamp(26px,4vw,38px)/1.15 Sora,sans-serif;letter-spacing:-.02em}
+p.sub{color:var(--mute);max-width:520px;margin:12px auto 0;font-size:17px}
+.term{width:min(560px,100%);margin:34px auto 0;text-align:left;border:1px solid var(--line2);border-radius:16px;background:color-mix(in srgb,var(--bg2) 85%,transparent);backdrop-filter:blur(6px);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.term .bar b{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term .bar b:nth-child(2){background:#febc2e}.term .bar b:nth-child(3){background:#28c840}
+.term .bar span{margin-left:8px;font:500 12px "JetBrains Mono",monospace;color:var(--dim)}
+.term pre{margin:0;padding:16px 18px 18px;font:500 14px/1.75 "JetBrains Mono",monospace;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.term .p{color:var(--ok)}.term .c{color:var(--ink)}.term .e{color:#ff7b7b}
+.term .cur{display:inline-block;width:.6em;height:1.05em;vertical-align:-.15em;background:var(--acc2);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;color:var(--ink);border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 60%,transparent)}
+.btn.pri{background:linear-gradient(135deg,#1a6ee0,#2e8bff);border-color:transparent;box-shadow:0 10px 30px rgba(46,139,255,.35)}
+.btn svg{width:18px;height:18px}
+footer{position:relative;z-index:1;text-align:center;color:var(--dim);font-size:13px;padding:0 0 22px}
+[data-l="el"]{display:none}
+html[lang="el"] [data-l="en"]{display:none}
+html[lang="el"] [data-l="el"]{display:revert}
+@media (prefers-reduced-motion:reduce){.orb,.term .cur{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+
+<header>
+  <a class="logo" href="/"><i>GI</i>Gavriil Ilikidis</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="el" aria-pressed="false">EL</button>
+  </div>
+</header>
+
+<main>
+  <div class="k">// error 404</div>
+  <div class="big" aria-hidden="true">404</div>
+  <h1><span data-l="en">This page doesn’t exist.</span><span data-l="el">Αυτή η σελίδα δεν υπάρχει.</span></h1>
+  <p class="sub"><span data-l="en">The link may be broken, or the page may have moved. Let’s get you back on track.</span><span data-l="el">Ο σύνδεσμος μπορεί να είναι λάθος ή η σελίδα να έχει μετακινηθεί. Ας σας επαναφέρουμε στη σωστή διαδρομή.</span></p>
+
+  <div class="term" aria-hidden="true">
+    <div class="bar"><b></b><b></b><b></b><span>~/ilikidis.gr</span></div>
+    <pre><span class="p">$</span> <span class="c">cd <span id="path">/page</span></span>
+<span class="e">bash: cd: <span id="path2">/page</span>: No such file or directory</span>
+<span class="p">$</span> <span class="c">cd ~</span> <span class="cur"></span></pre>
+  </div>
+
+  <div class="actions">
+    <a class="btn pri" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-l="en">Back to home</span><span data-l="el">Επιστροφή στην αρχική</span></a>
+    <a class="btn" href="/#pg-cv"><span data-l="en">Experience &amp; projects</span><span data-l="el">Εμπειρία &amp; projects</span></a>
+    <a class="btn" href="/#contact"><span data-l="en">Contact</span><span data-l="el">Επικοινωνία</span></a>
+  </div>
+</main>
+
+<footer>© 2026 Gavriil Ilikidis · Thessaloniki</footer>
+
+<script>
+(()=>{
+  let p='/';try{p=decodeURIComponent(location.pathname)}catch(e){p=location.pathname}
+  if(p.length>48)p=p.slice(0,45)+'…';
+  document.getElementById('path').textContent=p;document.getElementById('path2').textContent=p;
+  const set=l=>{document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+    document.title=l==='el'?'Η σελίδα δεν βρέθηκε · Γαβριήλ Ηλικίδης':'Page not found · Gavriil Ilikidis'};
+  let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').startsWith('el')?'el':'en')}catch(e){}
+  set(l==='el'?'el':'en');
+  document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{set(b.dataset.lang);try{localStorage.setItem('lang',b.dataset.lang)}catch(e){}}));
+})();
+</script>
+</body>
+</html>
