@@ -23,9 +23,4 @@ A single-page portfolio showcasing my experience, projects, skills and freelance
 - HTML Canvas for the game and animated effects
 - Hosted on GitHub Pages with a custom domain
 
-## Contact
-
-- Website: [ilikidis.gr](https://ilikidis.gr)
-- GitHub: [@igabriel07](https://github.com/igabriel07)
-
 © 2026 Gavriil Ilikidis
