@@ -6,7 +6,7 @@ Personal portfolio of **Gavriil Ilikidis**, Software Engineer (Backend & Data) b
 
 ## About
 
-A single-page portfolio showcasing my experience, projects, skills and freelance services — with a contact form, a downloadable CV and a small browser game, **Snow Rider**, built from scratch on HTML Canvas.
+A single-page portfolio showcasing my experience, projects, skills and freelance services, along with a contact form, a downloadable CV and a small browser game, **Snow Rider**, built from scratch on HTML Canvas.
 
 ## Highlights
 
@@ -19,8 +19,13 @@ A single-page portfolio showcasing my experience, projects, skills and freelance
 
 ## Built with
 
-- HTML, CSS and vanilla JavaScript — no frameworks, no build step
+- HTML, CSS and vanilla JavaScript, with no frameworks and no build step
 - HTML Canvas for the game and animated effects
 - Hosted on GitHub Pages with a custom domain
+
+## Contact
+
+- Website: [ilikidis.gr](https://ilikidis.gr)
+- GitHub: [@igabriel07](https://github.com/igabriel07)
 
 © 2026 Gavriil Ilikidis
